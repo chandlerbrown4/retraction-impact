@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.DS_Store
+/dist/
+/work/
+/snapshot/
+/demo-review/
+/private/
+/ni/
+/demo-review-*/
+/.cache/
+**/investigation.json
+**/checksums.json
+**/reproduction/

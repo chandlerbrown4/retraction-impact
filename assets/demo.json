@@ -1,0 +1,503 @@
+{
+  "title": "Iron supplementation and athletic recovery",
+  "seed": "p1",
+  "synthetic": true,
+  "publications": [
+    {
+      "id": "p1",
+      "title": "Oral iron and recovery after endurance exercise",
+      "authors": "Vale et al.",
+      "year": 2017,
+      "kind": "Trial",
+      "status": "Retracted",
+      "source": "Fictional archive \u00b7 exhibit 01",
+      "notice": "Fictional notice N-21 \u00b7 participant records could not be verified",
+      "retraction_year": 2021
+    },
+    {
+      "id": "p2",
+      "title": "Recovery in distance runners",
+      "authors": "Ives et al.",
+      "year": 2014,
+      "kind": "Trial",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 02"
+    },
+    {
+      "id": "p3",
+      "title": "Fatigue after altitude training",
+      "authors": "Chen et al.",
+      "year": 2015,
+      "kind": "Trial",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 03"
+    },
+    {
+      "id": "p4",
+      "title": "A pragmatic study of iron supplementation",
+      "authors": "Mensah et al.",
+      "year": 2016,
+      "kind": "Trial",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 04"
+    },
+    {
+      "id": "p5",
+      "title": "Post-race iron and endurance",
+      "authors": "Berg et al.",
+      "year": 2017,
+      "kind": "Trial",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 05"
+    },
+    {
+      "id": "p6",
+      "title": "Recovery among amateur cyclists",
+      "authors": "Costa et al.",
+      "year": 2018,
+      "kind": "Trial",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 06"
+    },
+    {
+      "id": "p7",
+      "title": "Monitoring recovery in competitive runners",
+      "authors": "Nair et al.",
+      "year": 2019,
+      "kind": "Trial",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 07"
+    },
+    {
+      "id": "p8",
+      "title": "Iron supplementation and persistent fatigue in endurance athletes",
+      "authors": "Reed & Patel",
+      "year": 2020,
+      "kind": "Meta-analysis",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 08"
+    },
+    {
+      "id": "p9",
+      "title": "Nutritional interventions in endurance sports",
+      "authors": "Lane et al.",
+      "year": 2022,
+      "kind": "Systematic review",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 09"
+    },
+    {
+      "id": "p10",
+      "title": "Evidence gaps in sports nutrition",
+      "authors": "West & Hill",
+      "year": 2023,
+      "kind": "Commentary",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 10"
+    },
+    {
+      "id": "p11",
+      "title": "Training recovery and micronutrient intake",
+      "authors": "Islam et al.",
+      "year": 2024,
+      "kind": "Meta-analysis",
+      "status": "Unflagged",
+      "source": "Fictional archive \u00b7 exhibit 11"
+    },
+    {
+      "id": "p12",
+      "title": "Retraction notice for the Vale trial",
+      "authors": "Editorial board",
+      "year": 2021,
+      "kind": "Notice",
+      "status": "Retraction notice",
+      "source": "Fictional archive \u00b7 exhibit 12"
+    }
+  ],
+  "citations": [
+    {
+      "from": "p9",
+      "to": "p1",
+      "reason": "Listed among exclusions after the notice.",
+      "locator": "Appendix B, row 7",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "excluded": true
+    },
+    {
+      "from": "p10",
+      "to": "p8",
+      "reason": "Discusses the review in its introduction.",
+      "locator": "Page 2",
+      "next": "Inspect the cited exhibit and its trial identifier."
+    },
+    {
+      "from": "p10",
+      "to": "p9",
+      "reason": "Cites a review, with no effect data supplied.",
+      "locator": "Page 3",
+      "next": "Inspect the cited exhibit and its trial identifier."
+    },
+    {
+      "from": "p12",
+      "to": "p1",
+      "reason": "The notice identifies this trial.",
+      "locator": "Notice N-21",
+      "next": "Inspect the cited exhibit and its trial identifier."
+    },
+    {
+      "from": "p11",
+      "to": "p8",
+      "reason": "References earlier synthesis.",
+      "locator": "Page 5",
+      "next": "Inspect the cited exhibit and its trial identifier."
+    },
+    {
+      "from": "p11",
+      "to": "p1",
+      "reason": "Author and year agree but the registry number is missing.",
+      "locator": "Figure 5",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "probable": true
+    },
+    {
+      "from": "p8",
+      "to": "p1",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 2, row 1",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "A",
+      "study": "S1",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p2",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 2, row 2",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "A",
+      "study": "S2",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p3",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 2, row 3",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "A",
+      "study": "S3",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p4",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 2, row 4",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "A",
+      "study": "S4",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p5",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 2, row 5",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "A",
+      "study": "S5",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p6",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 2, row 6",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "A",
+      "study": "S6",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p7",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 2, row 7",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "A",
+      "study": "S7",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p1",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 3, row 1",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "B",
+      "study": "S1",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p2",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 3, row 2",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "B",
+      "study": "S2",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p3",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 3, row 3",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "B",
+      "study": "S3",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p4",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 3, row 4",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "B",
+      "study": "S4",
+      "included": true
+    },
+    {
+      "from": "p8",
+      "to": "p5",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 3, row 5",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "B",
+      "study": "S5",
+      "included": true
+    },
+    {
+      "from": "p11",
+      "to": "p2",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 5, row 2",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "C",
+      "study": "S2",
+      "included": true
+    },
+    {
+      "from": "p11",
+      "to": "p3",
+      "reason": "Study ID and outcome match the extracted effect and sampling error.",
+      "locator": "Figure 5, row 3",
+      "next": "Inspect the cited exhibit and its trial identifier.",
+      "analysis": "C",
+      "study": "S3",
+      "included": true
+    }
+  ],
+  "analyses": [
+    {
+      "id": "A",
+      "publication": "p8",
+      "outcome": "Persistent fatigue at 30 days",
+      "measure": "RR",
+      "method": "fixed",
+      "published": {
+        "estimate": 0.77,
+        "low": 0.7,
+        "high": 0.86
+      },
+      "decimals": 2,
+      "locator": "Figure 2, pooled row",
+      "rows": [
+        {
+          "label": "Vale 2017",
+          "publication": "p1",
+          "study": "S1",
+          "effect": 0.55,
+          "se": 0.085,
+          "n": 520,
+          "affected": true,
+          "locator": "Figure 2, row 1"
+        },
+        {
+          "label": "Ives 2014",
+          "publication": "p2",
+          "study": "S2",
+          "effect": 0.96,
+          "se": 0.16,
+          "n": 214,
+          "affected": false,
+          "locator": "Figure 2, row 2"
+        },
+        {
+          "label": "Chen 2015",
+          "publication": "p3",
+          "study": "S3",
+          "effect": 0.88,
+          "se": 0.14,
+          "n": 268,
+          "affected": false,
+          "locator": "Figure 2, row 3"
+        },
+        {
+          "label": "Mensah 2016",
+          "publication": "p4",
+          "study": "S4",
+          "effect": 1.09,
+          "se": 0.21,
+          "n": 112,
+          "affected": false,
+          "locator": "Figure 2, row 4"
+        },
+        {
+          "label": "Berg 2017",
+          "publication": "p5",
+          "study": "S5",
+          "effect": 0.9,
+          "se": 0.12,
+          "n": 346,
+          "affected": false,
+          "locator": "Figure 2, row 5"
+        },
+        {
+          "label": "Costa 2018",
+          "publication": "p6",
+          "study": "S6",
+          "effect": 1.06,
+          "se": 0.16,
+          "n": 187,
+          "affected": false,
+          "locator": "Figure 2, row 6"
+        },
+        {
+          "label": "Nair 2019",
+          "publication": "p7",
+          "study": "S7",
+          "effect": 0.84,
+          "se": 0.19,
+          "n": 156,
+          "affected": false,
+          "locator": "Figure 2, row 7"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "publication": "p8",
+      "outcome": "Missed training at 90 days",
+      "measure": "RR",
+      "method": "DL",
+      "published": {
+        "estimate": 0.81,
+        "low": 0.64,
+        "high": 1.03
+      },
+      "decimals": 2,
+      "locator": "Figure 3, pooled row",
+      "rows": [
+        {
+          "label": "Vale 2017",
+          "publication": "p1",
+          "study": "S1",
+          "effect": 0.83,
+          "se": 0.16,
+          "n": 520,
+          "affected": true,
+          "locator": "Figure 3, row 1"
+        },
+        {
+          "label": "Ives 2014",
+          "publication": "p2",
+          "study": "S2",
+          "effect": 0.74,
+          "se": 0.19,
+          "n": 214,
+          "affected": false,
+          "locator": "Figure 3, row 2"
+        },
+        {
+          "label": "Chen 2015",
+          "publication": "p3",
+          "study": "S3",
+          "effect": 0.7,
+          "se": 0.12,
+          "n": 268,
+          "affected": false,
+          "locator": "Figure 3, row 3"
+        },
+        {
+          "label": "Mensah 2016",
+          "publication": "p4",
+          "study": "S4",
+          "effect": 0.62,
+          "se": 0.21,
+          "n": 112,
+          "affected": false,
+          "locator": "Figure 3, row 4"
+        },
+        {
+          "label": "Berg 2017",
+          "publication": "p5",
+          "study": "S5",
+          "effect": 1.21,
+          "se": 0.14,
+          "n": 346,
+          "affected": false,
+          "locator": "Figure 3, row 5"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "publication": "p11",
+      "outcome": "Fatigue at six months",
+      "measure": "RR",
+      "method": "fixed",
+      "published": {
+        "estimate": 0.71,
+        "low": 0.59,
+        "high": 0.85
+      },
+      "decimals": 2,
+      "locator": "Figure 5, pooled row",
+      "rows": [
+        {
+          "label": "Vale 2017",
+          "publication": "p1",
+          "study": "S1",
+          "effect": 0.61,
+          "se": 0.16,
+          "n": 520,
+          "affected": true,
+          "locator": "Figure 5, row 1"
+        },
+        {
+          "label": "Ives 2014",
+          "publication": "p2",
+          "study": "S2",
+          "effect": 0.92,
+          "se": 0.14,
+          "n": 214,
+          "affected": false,
+          "locator": "Figure 5, row 2"
+        },
+        {
+          "label": "Chen 2015",
+          "publication": "p3",
+          "study": "S3",
+          "effect": 1.01,
+          "se": 0.17,
+          "n": 268,
+          "affected": false,
+          "locator": "Figure 5, row 3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Retraction impact · Evidence review</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <style>
+      :root {
+        --ink: #16243c;
+        --quiet: #536177;
+        --line: #d8dfe6;
+        --pale: #f2f5f8;
+        --blue: #294bb9;
+        --indigo: #142951;
+        --loss: #ac421d;
+        --blush: #fff0e6;
+        --mint: #e1f4eb;
+        --green: #116748;
+        --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fafbfc;
+        font:
+          15px/1.55 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .frame {
+        width: min(92%, 1392px);
+        margin: auto;
+      }
+      .row,
+      nav,
+      header .frame,
+      .filters,
+      .legend,
+      .split,
+      .actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header .frame {
+        min-height: 66px;
+        padding: 10px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 18px;
+        letter-spacing: -0.04em;
+        font-weight: 650;
+      }
+      .tag,
+      .eyebrow,
+      .caption,
+      th,
+      dt {
+        font: 600 11px/1.5 var(--mono);
+        letter-spacing: 0.065em;
+        text-transform: uppercase;
+        color: var(--quiet);
+      }
+      .tag {
+        background: var(--blush);
+        color: var(--loss);
+        border-radius: 3px;
+        padding: 4px 8px;
+      }
+      header .actions {
+        margin-left: auto;
+      }
+      .split {
+        justify-content: space-between;
+      }
+      .right {
+        margin-left: auto;
+      }
+      a,
+      .link {
+        color: var(--blue);
+        text-underline-offset: 3px;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid #db7829;
+        outline-offset: 2px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        font-size: 14px;
+        background: white;
+        color: var(--ink);
+        border: 1px solid #bcc6d2;
+        border-radius: 6px;
+        padding: 8px 12px;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .link {
+        font-size: inherit;
+        font-weight: 600;
+        border: none;
+        background: none;
+        text-align: left;
+        padding: 0;
+        text-decoration: underline;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      dl {
+        margin: 0 0 12px;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        letter-spacing: -0.036em;
+        line-height: 1.12;
+      }
+      h1 {
+        font-size: clamp(34px, 3.4vw, 53px);
+        max-width: 39ch;
+        margin: 11px 0 13px;
+      }
+      h2 {
+        font-size: clamp(26px, 2.3vw, 36px);
+      }
+      h3 {
+        font-size: 18px;
+        letter-spacing: -0.025em;
+        line-height: 1.32;
+      }
+      h4 {
+        font-size: 15px;
+      }
+      .eyebrow {
+        color: var(--blue);
+      }
+      small,
+      .quiet,
+      .legend {
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      #intro {
+        padding: 30px 0 24px;
+      }
+      .meta {
+        display: flex;
+        gap: 10px 23px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: var(--quiet);
+      }
+      .meta b {
+        color: var(--ink);
+      }
+      .navbar {
+        border-block: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #fafbfc;
+      }
+      nav {
+        gap: 28px;
+        flex-wrap: nowrap;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      nav a {
+        flex: none;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 580;
+        padding: 14px 0 12px;
+        color: var(--quiet);
+        border-bottom: 3px solid transparent;
+      }
+      nav a:hover,
+      nav a[aria-current] {
+        color: var(--blue);
+        border-color: var(--blue);
+      }
+      section {
+        padding: 30px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      section,
+      [id] {
+        scroll-margin-top: 68px;
+      }
+      .select {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+      }
+      .select select {
+        font-size: 16px;
+        padding: 10px 12px;
+        font-weight: 600;
+        width: 100%;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(290px, 31%);
+        gap: 20px;
+        align-items: start;
+      }
+      #results {
+        margin-top: 16px;
+      }
+      .pad {
+        padding: 22px 24px;
+      }
+      .pad > *:last-child {
+        margin-bottom: 0;
+      }
+      .head {
+        margin-bottom: 16px;
+      }
+      .head h2,
+      .head h3 {
+        margin-bottom: 4px;
+      }
+      #impact {
+        background: var(--indigo);
+        color: white;
+        border: none;
+      }
+      #impact .caption,
+      #impact small,
+      #impact .quiet {
+        color: #b7c9e9;
+      }
+      #impact hr {
+        border: 0;
+        border-top: 1px solid #425779;
+        margin: 19px 0;
+      }
+      #impact .link {
+        color: white;
+      }
+      .numbers {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 9px;
+        margin-top: 19px;
+      }
+      .num {
+        display: block;
+        font:
+          400 clamp(27px, 2.45vw, 39px) / 1.25 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+      }
+      .after {
+        color: #83e3d1;
+      }
+      .arrow {
+        color: #9baed1;
+        font-size: 22px;
+      }
+      #impact .numbers small {
+        font: 12px/1.5 var(--mono);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--mint);
+        color: var(--green);
+        border-radius: 4px;
+        padding: 4px 8px;
+      }
+      .badge.warn {
+        background: var(--blush);
+        color: var(--loss);
+      }
+      .badge.neutral {
+        background: var(--pale);
+        color: var(--quiet);
+      }
+      .notice {
+        margin-top: 12px;
+        border-left: 3px solid var(--loss);
+        background: var(--blush);
+        padding: 12px 14px;
+        color: #783516;
+      }
+      .legend {
+        gap: 8px 16px;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .legend i {
+        width: 9px;
+        height: 9px;
+        display: inline-block;
+        background: var(--blue);
+        border-radius: 1px;
+      }
+      .legend .omit {
+        background: var(--loss);
+      }
+      .legend .solid,
+      .legend .dashed {
+        width: 20px;
+        height: 0;
+        border-top: 2px solid var(--blue);
+        background: none;
+      }
+      .legend .dashed {
+        border-top: 2px dashed #758198;
+      }
+      .plotrow {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(175px, 1.7fr) minmax(128px, 1fr) 57px;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        min-height: 43px;
+        padding: 0 20px;
+        border-top: 1px solid #e6eaf0;
+        width: 100%;
+        border-radius: 0;
+      }
+      .plotrow > span:nth-child(n + 3) {
+        text-align: right;
+      }
+      .plotrow:first-child {
+        border-top: 0;
+      }
+      .plotrow .lbl {
+        font-weight: 600;
+        text-align: left;
+      }
+      .plotrow.removed {
+        background: #fff6ef;
+        color: var(--loss);
+      }
+      button.plotrow {
+        border: 0;
+        border-top: 1px solid #e6eaf0;
+      }
+      button.plotrow:hover,
+      button.plotrow[aria-pressed="true"] {
+        background: #edf2ff;
+        color: var(--blue);
+      }
+      button.plotrow:focus-visible {
+        outline-offset: -3px;
+      }
+      .plotrow .ci,
+      .numeric {
+        font: 12px/1.45 var(--mono);
+        letter-spacing: -0.035em;
+      }
+      .ci b {
+        font-weight: 650;
+      }
+      .plotrow.total {
+        font-weight: 650;
+        background: #f3f6fb;
+      }
+      .plotrow.total.updated {
+        background: #eaf6f3;
+        color: #096252;
+      }
+      .axis {
+        min-height: 37px;
+        background: #f6f8fa;
+      }
+      .axis .caption {
+        font-size: 10px;
+      }
+      .track {
+        position: relative;
+        display: block;
+        height: 100%;
+        min-height: 40px;
+      }
+      .track i,
+      .track em,
+      .track u {
+        display: block;
+        position: absolute;
+      }
+      .track .tick {
+        height: 100%;
+        border-left: 1px solid #d7deeb;
+      }
+      .track .null {
+        border-left: 1.5px dashed #687a94;
+      }
+      .track .range {
+        top: 50%;
+        height: 2px;
+        background: currentColor;
+        transform: translateY(-50%);
+      }
+      .track .mark {
+        top: 50%;
+        background: currentColor;
+        transform: translate(-50%, -50%);
+        border-radius: 1px;
+      }
+      .track .diamond {
+        top: 50%;
+        height: 16px;
+        background: currentColor;
+        transform: translateY(-50%);
+        clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+      }
+      .track .ticktext {
+        white-space: nowrap;
+        font: 11px var(--mono);
+        font-style: normal;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--quiet);
+      }
+      .track {
+        color: var(--blue);
+      }
+      .removed .track {
+        color: var(--loss);
+      }
+      .updated .track {
+        color: #007461;
+      }
+      .plotnote {
+        padding: 13px 20px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      #exhibit {
+        padding: 15px 20px;
+        border-top: 1px solid var(--line);
+        background: #f9fbff;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: minmax(84px, 30%) 1fr;
+        gap: 9px 14px;
+        font-size: 14px;
+      }
+      dd {
+        margin: 0;
+      }
+      dt {
+        padding-top: 3px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 18px 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 9px;
+        font-size: 14px;
+      }
+      .metrics b {
+        text-align: right;
+      }
+      details {
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: white;
+        padding: 14px 18px;
+      }
+      summary {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      details[open] > summary {
+        margin-bottom: 15px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      .scroll table {
+        min-width: 560px;
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        background: var(--pale);
+        font-size: 10px;
+      }
+      td,
+      th {
+        padding: 11px 14px;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+        max-width: 36ch;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .filters {
+        margin: 18px 0;
+        align-items: flex-end;
+        gap: 10px;
+      }
+      .filters label {
+        font-size: 12px;
+        font-weight: 550;
+        flex: 1;
+        min-width: 110px;
+        color: var(--quiet);
+      }
+      .filters label:first-child {
+        flex: 1.6;
+      }
+      .filters input,
+      .filters select {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+      }
+      .diagram {
+        overflow: auto;
+        background-image: radial-gradient(#d9e1eb 0.8px, transparent 0.8px);
+        background-size: 14px 14px;
+      }
+      #network {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 22px;
+        min-width: 614px;
+        gap: 8%;
+        align-items: center;
+      }
+      #network svg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .node {
+        display: block;
+        position: relative;
+        z-index: 1;
+        min-height: 64px;
+        margin: 9px 0;
+        width: 100%;
+        padding: 9px 11px;
+        text-align: left;
+        box-shadow: 0 2px 3px #16243c08;
+        border-left: 3px solid #607397;
+      }
+      .node b {
+        display: block;
+        font-size: 13px;
+        line-height: 1.3;
+      }
+      .node small {
+        font: 11px var(--mono);
+        display: block;
+        margin-bottom: 6px;
+      }
+      .node[aria-pressed="true"] {
+        color: white;
+        background: var(--indigo);
+        border-color: var(--indigo);
+      }
+      .node[aria-pressed="true"] small {
+        color: #c1d3f7;
+      }
+      .node.seed {
+        border-left-color: var(--loss);
+      }
+      .node:hover {
+        box-shadow: 0 0 0 2px #889fc4;
+      }
+      .node[aria-pressed="true"]:hover {
+        color: white;
+      }
+      #focus .caption {
+        margin-bottom: 7px;
+      }
+      #focus h3 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: 22px;
+      }
+      #focus .scroll {
+        max-height: 370px;
+      }
+      .item {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      #matches {
+        max-height: 330px;
+        overflow: auto;
+      }
+      #matches button {
+        padding: 11px 16px;
+        border: 0;
+        border-radius: 0;
+        text-align: left;
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 10px;
+        width: 100%;
+        border-top: 1px solid var(--line);
+        align-items: center;
+      }
+      #matches button[aria-pressed="true"] {
+        background: #edf2ff;
+        color: var(--blue);
+      }
+      #matches button:hover {
+        background: var(--pale);
+      }
+      #matches button:focus-visible {
+        outline-offset: -3px;
+      }
+      #matches small {
+        font: 12px var(--mono);
+      }
+      .timeline {
+        position: relative;
+        border-left: 2px solid var(--line);
+        padding-left: 22px;
+        margin: 12px 0 0 10px;
+      }
+      .event {
+        position: relative;
+        padding: 8px 0 16px;
+        display: grid;
+        grid-template-columns: minmax(85px, 120px) 1fr;
+        gap: 10px;
+      }
+      .event:before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: -29px;
+        background: var(--blue);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px #fafbfc;
+      }
+      .event.alert:before {
+        background: var(--loss);
+      }
+      pre {
+        font: 12px/1.6 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        padding: 22px 0 38px;
+        color: var(--quiet);
+        font-size: 13px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .print-only {
+        display: none;
+      }
+      @media (max-width: 1100px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr) 310px;
+          gap: 14px;
+        }
+        .plotrow {
+          grid-template-columns: minmax(0, 1fr) minmax(120px, 1.45fr) 127px 42px;
+          gap: 9px;
+          padding-inline: 12px;
+        }
+        .pad {
+          padding: 18px;
+        }
+        .plotrow .ci {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 965px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        #results #impact {
+          grid-row: 1;
+        }
+        .numbers {
+          max-width: 400px;
+        }
+        .num {
+          font-size: 36px;
+        }
+        .filters label {
+          min-width: 150px;
+        }
+      }
+      @media (max-width: 620px) {
+        body {
+          font-size: 14px;
+        }
+        .frame {
+          width: 92%;
+        }
+        header .frame {
+          min-height: 56px;
+        }
+        .brand {
+          font-size: 16px;
+        }
+        .brand svg {
+          width: 27px;
+        }
+        header .caption {
+          display: none;
+        }
+        .tag {
+          font-size: 10px;
+        }
+        header .actions {
+          gap: 6px;
+        }
+        #intro {
+          padding: 21px 0 18px;
+        }
+        nav {
+          gap: 21px;
+        }
+        nav a {
+          font-size: 13px;
+          padding: 12px 0 10px;
+        }
+        section {
+          padding: 20px 0;
+        }
+        .plotrow {
+          grid-template-columns: minmax(0, 1fr) 51px;
+          gap: 0 10px;
+          padding: 10px 14px;
+        }
+        .plotrow .track {
+          grid-column: 1/-1;
+          grid-row: 2;
+          min-height: 32px;
+        }
+        .plotrow .ci {
+          grid-row: 3;
+          text-align: left !important;
+          font-size: 12px;
+        }
+        .plotrow.axis {
+          display: none;
+        }
+        .plotrow.scale {
+          padding: 0 14px;
+        }
+        .plotrow.scale .track {
+          grid-row: 1;
+        }
+        .plotrow.scale > span:not(.track) {
+          display: none;
+        }
+        .plotrow .lbl {
+          font-size: 14px;
+        }
+        .plotrow .wt {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .pad {
+          padding: 16px;
+        }
+        .select {
+          display: block;
+        }
+        .select select {
+          margin-top: 6px;
+        }
+        .filters label {
+          flex: 1 1 43%;
+          min-width: 0;
+        }
+        .filters label:first-child {
+          flex: 1 1 100%;
+        }
+        .event {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        #matches button {
+          grid-template-columns: 85px 1fr;
+        }
+        #network {
+          min-width: 560px;
+        }
+        .diagram:before {
+          content: "Scroll horizontally to explore the graph";
+          display: block;
+          padding: 12px;
+          color: var(--quiet);
+          font-size: 12px;
+        }
+      }
+      @media print {
+        @page {
+          margin: 14mm;
+        }
+        body {
+          background: white;
+          font-size: 10pt;
+        }
+        .frame {
+          width: 100%;
+        }
+        .navbar,
+        #print,
+        .filters,
+        .hideprint,
+        .diagram,
+        #focus,
+        #matches,
+        #exhibit {
+          display: none !important;
+        }
+        .print-only {
+          display: block;
+        }
+        #impact,
+        #impact .caption,
+        #impact .quiet,
+        #impact small,
+        #impact .after,
+        #impact .link {
+          color: black;
+          background: white;
+        }
+        .panel,
+        .scroll {
+          overflow: visible;
+        }
+        .grid {
+          display: block;
+        }
+        .pad {
+          padding: 10px;
+        }
+        section {
+          padding: 12px 0;
+        }
+        #intro {
+          padding: 12px 0;
+        }
+        h1 {
+          font-size: 27pt;
+        }
+        h2 {
+          font-size: 18pt;
+        }
+        h3 {
+          font-size: 14pt;
+        }
+        .panel {
+          margin-bottom: 12px;
+        }
+        .plotrow {
+          min-height: 32px;
+          break-inside: avoid;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        tr,
+        .event {
+          break-inside: avoid;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        summary {
+          break-after: avoid;
+        }
+        .scroll table {
+          min-width: 0;
+          table-layout: fixed;
+        }
+        td,
+        th {
+          font-size: 8pt !important;
+          padding: 5px;
+        }
+        .link {
+          color: black;
+          text-decoration: none;
+        }
+        details {
+          padding: 8px;
+        }
+        summary {
+          list-style: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="frame">
+        <div class="brand">
+          <svg aria-hidden="true" width="35" height="32" viewBox="0 0 35 32">
+            <g fill="none" stroke="#294bb9" stroke-width="1.8"><path d="M4 5H23 M12 15H33 M1 25H28" /></g>
+            <g fill="#294bb9">
+              <rect x="10" y="1" width="8" height="8" />
+              <rect x="19" y="11" width="8" height="8" />
+            </g>
+            <path d="M4 25L14 19L24 25L14 31Z" fill="#ac421d" /></svg
+          >Retraction Impact
+        </div>
+        <span class="caption">/ &nbsp; Evidence review</span>
+        <div class="actions">
+          <span id="synthetic" hidden class="tag">Synthetic</span><button id="print">Print</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <noscript
+        >JavaScript is required to display this local report. See the accompanying data exports for a text
+        alternative.</noscript
+      >
+      <div class="frame" id="intro"></div>
+      <div class="navbar">
+        <nav class="frame" aria-label="Report navigation">
+          <a href="#analysis">Impact analysis</a><a href="#sensitivity">Sensitivity</a
+          ><a href="#evidence">Evidence graph</a><a href="#timeline">Timeline</a
+          ><a href="#audit">Methods &amp; sources</a>
+        </nav>
+      </div>
+      <div class="frame">
+        <section id="analysis">
+          <div id="chooser" class="select">
+            <label class="caption" for="outcome">Analysis</label
+            ><select id="outcome"></select>
+          </div>
+          <div id="results" aria-live="polite"></div>
+          <div id="inputs"></div>
+        </section>
+        <section id="sensitivity"></section>
+        <section id="evidence">
+          <div class="split head">
+            <div>
+              <div class="eyebrow">Publication network</div>
+              <h2>Evidence graph</h2>
+            </div>
+            <div class="legend">
+              <span><i class="solid"></i>Confirmed inclusion</span
+              ><span><i class="dashed"></i>Other citation</span>
+            </div>
+          </div>
+          <p class="quiet">
+            Select a publication to see its immediate neighbors. Arrows point from a citing report to a cited
+            work. A citation alone cannot establish contribution to an estimate.
+          </p>
+          <div class="filters">
+            <label
+              >Search publications<input
+                type="search"
+                id="search"
+                placeholder="Title, DOI, author or ID" /></label
+            ><label>Publication type<select id="kind"></select></label
+            ><label>Publication year<select id="year"></select></label
+            ><label>Evidence class<select id="level"></select></label><button id="clear">Reset</button>
+          </div>
+          <div class="grid">
+            <div class="panel">
+              <div class="diagram" tabindex="0" role="region" aria-label="Publication connections">
+                <div id="network"></div>
+              </div>
+              <div class="plotnote" id="available" aria-live="polite"></div>
+              <div id="matches"></div>
+            </div>
+            <aside class="panel pad" id="focus" aria-live="polite"></aside>
+          </div>
+          <div class="print-only" id="printLinks"></div>
+        </section>
+        <section id="timeline"></section>
+        <section id="audit"></section>
+        <footer>
+          Retraction Impact · For evidence review. Statistical changes alone do not determine clinical care or
+          editorial action.
+        </footer>
+      </div>
+    </main>
+    <script type="application/json" id="data">{
+  "analyses": [
+    {
+      "block": "",
+      "decimals": 2,
+      "id": "W4C",
+      "impact": null,
+      "influence": [],
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+      "measure": "OR",
+      "method": "MH",
+      "original": {
+        "I2": 0.0,
+        "Q": 0.787020465489076,
+        "estimate": 3.970575974432016,
+        "high": 11.521704368488829,
+        "k": 4,
+        "low": 1.3683282494085145,
+        "measure": "OR",
+        "method": "MH",
+        "notes": [
+          "Row 1 sparse. Added 0.5 to each cell only for heterogeneity.",
+          "Row 3 sparse. Added 0.5 to each cell only for heterogeneity."
+        ],
+        "p": 0.011183820755290454,
+        "se": 0.5435413280470517,
+        "tau2": 0.0,
+        "weights": [
+          0.0,
+          46.7866323907455,
+          0.0,
+          53.213367609254504
+        ]
+      },
+      "outcome": "Figure 4C · overall survival at 1 year",
+      "publication": "Ni",
+      "published": {
+        "estimate": 3.46,
+        "high": 9.28,
+        "low": 1.29
+      },
+      "reason": "Outside declared tolerance: estimate, high, low. Check extraction, weights and model.",
+      "revised": null,
+      "rows": [
+        {
+          "a": 15,
+          "affected": false,
+          "c": 12,
+          "label": "Zhang et al.",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Zhang [24]",
+          "n0": 15,
+          "n1": 15,
+          "plot_effect": 8.68,
+          "plot_se": 1.5589196306245372,
+          "publication": "Zhang",
+          "study": "Zhang"
+        },
+        {
+          "a": 43,
+          "affected": true,
+          "c": 42,
+          "label": "Cheng et al.",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+          "n0": 47,
+          "n1": 45,
+          "plot_effect": 2.5595238095238093,
+          "plot_se": 0.8643294150744913,
+          "publication": "Cheng",
+          "study": "Cheng"
+        },
+        {
+          "a": 19,
+          "affected": false,
+          "c": 16,
+          "label": "Morimoto et al.",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+          "n0": 18,
+          "n1": 19,
+          "plot_effect": 5.909090909090909,
+          "plot_se": 1.5848937225846127,
+          "publication": "Morimoto",
+          "study": "Morimoto"
+        },
+        {
+          "a": 25,
+          "affected": false,
+          "c": 18,
+          "label": "Peng et al.",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+          "n0": 24,
+          "n1": 28,
+          "plot_effect": 2.7777777777777772,
+          "plot_se": 0.771722460186015,
+          "publication": "Peng",
+          "study": "Peng"
+        }
+      ],
+      "state": "Failed reproduction"
+    },
+    {
+      "block": "",
+      "decimals": {
+        "I2": 1,
+        "Q": 2,
+        "estimate": 2,
+        "high": 2,
+        "k": 0,
+        "low": 2,
+        "p": 4,
+        "weights": 2
+      },
+      "id": "W4D",
+      "impact": {
+        "change": 3.5665725773928165,
+        "delta_I2": -28.577037601738642,
+        "delta_tau2": 0.0,
+        "direction_changed": false,
+        "relative_pct": 99.63363364667735,
+        "remaining": 2,
+        "removed_n": 92,
+        "significance_changed": false,
+        "weight_pct": 71.70653218800283
+      },
+      "influence": [
+        {
+          "estimate": 7.14625992478061,
+          "high": 21.78099642451826,
+          "low": 2.344659992461979,
+          "study": "Cheng"
+        },
+        {
+          "estimate": 3.432466181061394,
+          "high": 7.099402236015841,
+          "low": 1.659551563983802,
+          "study": "Morimoto"
+        },
+        {
+          "estimate": 2.490763854218672,
+          "high": 5.787791839088261,
+          "low": 1.071894903956937,
+          "study": "Peng"
+        }
+      ],
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+      "measure": "OR",
+      "method": "MH",
+      "original": {
+        "I2": 28.577037601738642,
+        "Q": 2.800219891255429,
+        "estimate": 3.5796873473877935,
+        "high": 7.150724015582112,
+        "k": 3,
+        "low": 1.7920089598095206,
+        "measure": "OR",
+        "method": "MH",
+        "notes": [],
+        "p": 0.0003034833455301383,
+        "se": 0.35303615499617474,
+        "tau2": 0.0,
+        "weights": [
+          71.70653218800283,
+          8.60745698584787,
+          19.686010826149317
+        ]
+      },
+      "outcome": "Figure 4D · overall survival at 3 years",
+      "publication": "Ni",
+      "published": {
+        "I2": 28.6,
+        "Q": 2.8,
+        "estimate": 3.58,
+        "high": 7.15,
+        "k": 3,
+        "low": 1.79,
+        "p": 0.0003,
+        "weights": [
+          71.71,
+          8.61,
+          19.69
+        ]
+      },
+      "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+      "revised": {
+        "I2": 0.0,
+        "Q": 0.11070711575101504,
+        "estimate": 7.14625992478061,
+        "high": 21.78099642451826,
+        "k": 2,
+        "low": 2.344659992461979,
+        "measure": "OR",
+        "method": "MH",
+        "notes": [],
+        "p": 0.0005429698918651558,
+        "se": 0.5686067409212777,
+        "tau2": 0.0,
+        "weights": [
+          30.4220643543669,
+          69.57793564563309
+        ]
+      },
+      "rows": [
+        {
+          "a": 35,
+          "affected": true,
+          "c": 29,
+          "label": "Cheng et al.",
+          "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+          "n0": 47,
+          "n1": 45,
+          "plot_effect": 2.1724137931034484,
+          "plot_se": 0.4675572079945659,
+          "publication": "Cheng",
+          "study": "Cheng"
+        },
+        {
+          "a": 18,
+          "affected": false,
+          "c": 14,
+          "label": "Morimoto et al.",
+          "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+          "n0": 18,
+          "n1": 19,
+          "plot_effect": 5.142857142857142,
+          "plot_se": 1.173449669557296,
+          "publication": "Morimoto",
+          "study": "Morimoto"
+        },
+        {
+          "a": 19,
+          "affected": false,
+          "c": 5,
+          "label": "Peng et al.",
+          "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+          "n0": 24,
+          "n1": 28,
+          "plot_effect": 8.022222222222224,
+          "plot_se": 0.645270694364658,
+          "publication": "Peng",
+          "study": "Peng"
+        }
+      ],
+      "state": "Reproduced within published rounding"
+    },
+    {
+      "block": "",
+      "decimals": 2,
+      "id": "W4E",
+      "impact": null,
+      "influence": [],
+      "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+      "measure": "OR",
+      "method": "MH",
+      "original": {
+        "I2": 0.0,
+        "Q": 0.886513913102611,
+        "estimate": 5.336879432624112,
+        "high": 11.753918644063067,
+        "k": 2,
+        "low": 2.4232158602486784,
+        "measure": "OR",
+        "method": "MH",
+        "notes": [],
+        "p": 3.2228377488152116e-05,
+        "se": 0.40283677995933836,
+        "tau2": 0.0,
+        "weights": [
+          53.78250591016548,
+          46.21749408983451
+        ]
+      },
+      "outcome": "Figure 4E · overall survival at 5 years",
+      "publication": "Ni",
+      "published": {
+        "estimate": 5.34,
+        "high": 11.75,
+        "low": 2.42
+      },
+      "reason": "Fewer than two independent studies remain.",
+      "revised": null,
+      "rows": [
+        {
+          "a": 25,
+          "affected": true,
+          "c": 7,
+          "label": "Cheng et al.",
+          "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+          "n0": 47,
+          "n1": 45,
+          "plot_effect": 7.142857142857142,
+          "plot_se": 0.5077963596336064,
+          "publication": "Cheng",
+          "study": "Cheng"
+        },
+        {
+          "a": 11,
+          "affected": false,
+          "c": 4,
+          "label": "Peng et al.",
+          "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+          "n0": 24,
+          "n1": 28,
+          "plot_effect": 3.235294117647059,
+          "plot_se": 0.6706210705911764,
+          "publication": "Peng",
+          "study": "Peng"
+        }
+      ],
+      "state": "Reproduced within published rounding"
+    }
+  ],
+  "citations": [
+    {
+      "analysis": "W4C",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Zhang [24]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4C explicitly names Zhang and reference 24, with 15/15 vs 12/15. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B24.",
+      "study": "Zhang",
+      "to": "Zhang"
+    },
+    {
+      "analysis": "W4C",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4C explicitly names Cheng and reference 15, with 43/45 vs 42/47. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B15.",
+      "study": "Cheng",
+      "to": "Cheng"
+    },
+    {
+      "analysis": "W4C",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4C explicitly names Morimoto and reference 20, with 19/19 vs 16/18. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B20.",
+      "study": "Morimoto",
+      "to": "Morimoto"
+    },
+    {
+      "analysis": "W4C",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4C explicitly names Peng and reference 14, with 25/28 vs 18/24. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B14.",
+      "study": "Peng",
+      "to": "Peng"
+    },
+    {
+      "analysis": "W4D",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4D explicitly names Cheng and reference 15, with 35/45 vs 29/47. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B15.",
+      "study": "Cheng",
+      "to": "Cheng"
+    },
+    {
+      "analysis": "W4D",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4D explicitly names Morimoto and reference 20, with 18/19 vs 14/18. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B20.",
+      "study": "Morimoto",
+      "to": "Morimoto"
+    },
+    {
+      "analysis": "W4D",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4D explicitly names Peng and reference 14, with 19/28 vs 5/24. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B14.",
+      "study": "Peng",
+      "to": "Peng"
+    },
+    {
+      "analysis": "W4E",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4E explicitly names Cheng and reference 15, with 25/45 vs 7/47. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B15.",
+      "study": "Cheng",
+      "to": "Cheng"
+    },
+    {
+      "analysis": "W4E",
+      "classification": "Confirmed inclusion",
+      "from": "Ni",
+      "included": true,
+      "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+      "next": "Compare transcription with plot, linked trial and any corrections.",
+      "reason": "Panel 4E explicitly names Peng and reference 14, with 11/28 vs 4/24. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B14.",
+      "study": "Peng",
+      "to": "Peng"
+    }
+  ],
+  "events": [
+    {
+      "citations": 4,
+      "event": "screen",
+      "evidence_links": 9,
+      "publications": 5,
+      "when": "2026-12-16T19:47:59.866139+00:00"
+    },
+    {
+      "analysis": "W4C",
+      "event": "reproduce",
+      "reason": "Outside declared tolerance: estimate, high, low. Check extraction, weights and model.",
+      "state": "Failed reproduction",
+      "when": "2026-12-16T19:47:59.866292+00:00"
+    },
+    {
+      "analysis": "W4D",
+      "event": "reproduce",
+      "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+      "state": "Reproduced within published rounding",
+      "when": "2026-12-16T19:47:59.866295+00:00"
+    },
+    {
+      "analysis": "W4E",
+      "event": "reproduce",
+      "reason": "Fewer than two independent studies remain.",
+      "state": "Reproduced within published rounding",
+      "when": "2026-12-16T19:47:59.866297+00:00"
+    },
+    {
+      "event": "run",
+      "model_calls": 0,
+      "seconds_before_export": 0.001542,
+      "when": "2026-12-16T19:47:59.866301+00:00"
+    }
+  ],
+  "publications": [
+    {
+      "authors": "Ni JY et al.",
+      "doi": "10.3748/wjg.v19.i24.3872",
+      "id": "Ni",
+      "kind": "Meta-analysis",
+      "pmcid": "PMC3699038",
+      "pmid": "23840128",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/",
+      "status": "Unverified",
+      "title": "Meta-analysis of radiofrequency ablation in combination with transarterial chemoembolization for hepatocellular carcinoma",
+      "year": 2013
+    },
+    {
+      "authors": "Cheng BQ et al.",
+      "doi": "10.1001/jama.299.14.1669",
+      "id": "Cheng",
+      "kind": "Trial",
+      "notice": "https://pubmed.ncbi.nlm.nih.gov/19380477/",
+      "pmid": "18398079",
+      "retraction_year": 2009,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/18398079/",
+      "status": "Retracted",
+      "title": "Chemoembolization combined with radiofrequency ablation for patients with hepatocellular carcinoma larger than 3 cm: a randomized controlled trial",
+      "year": 2008
+    },
+    {
+      "authors": "Morimoto M et al.",
+      "doi": "10.1002/cncr.25314",
+      "id": "Morimoto",
+      "kind": "Trial",
+      "pmid": "20672352",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20672352/",
+      "status": "Unverified",
+      "title": "Midterm outcomes in patients with intermediate-sized hepatocellular carcinoma: a randomized controlled trial for determining the efficacy of radiofrequency ablation combined with transcatheter arterial chemoembolization",
+      "year": 2010
+    },
+    {
+      "authors": "Peng ZW et al.",
+      "doi": "10.1148/radiol.11110637",
+      "id": "Peng",
+      "kind": "Trial",
+      "pmid": "22157201",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/22157201/",
+      "status": "Unverified",
+      "title": "Recurrent hepatocellular carcinoma treated with sequential transcatheter arterial chemoembolization and RF ablation versus RF ablation alone: a prospective randomized trial",
+      "year": 2012
+    },
+    {
+      "authors": "Zhang Z et al.",
+      "doi": "",
+      "id": "Zhang",
+      "kind": "Article",
+      "pmid": "12487855",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/12487855/",
+      "status": "Unverified",
+      "title": "Percutaneous radiofrequency ablation combined with transcatheter arterial chemoembolization for hepatocellular carcinoma",
+      "year": 2002
+    }
+  ],
+  "reviews": [],
+  "seed": "Cheng",
+  "snapshot": "f78f774fead95c202a51175bbd75ee8f6421521d9a2e27712ab69f9e6489dc39",
+  "sources": [
+    {
+      "retrieved": "2026-12-16T19:32:09+00:00",
+      "sha256": "0671939670d9f216814ba7939a42b1369bf1cfd159134ced5517e4febc1d67cf",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/"
+    },
+    {
+      "retrieved": "2026-12-16T19:32:24+00:00",
+      "sha256": "76805401d9be68a7c6af513054ea7ccd41e32efe9b44a3d7d4e8144741e99016",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d0fd/3699038/e27ca3cd8cde/WJG-19-3872-g004.jpg"
+    },
+    {
+      "file": "real-input.json",
+      "role": "input",
+      "sha256": "e3b0d47145d3e0bd85f4635ec7401f0499070b9c7dc97987ed59e7840a70f348"
+    }
+  ],
+  "synthetic": false,
+  "title": "Ni 2013 · Three survival panels citing the retracted Cheng trial",
+  "version": "0.1.0",
+  "warnings": [
+    "Historical numerical replay. Verify independently before interpreting. No clinical recommendation.",
+    "Panels overlap and must stay separate. Left arm is combined therapy. Right arm is ablation alone.",
+    "Use printed panel letters. The caption has inconsistent lettering. Only the Cheng notice was checked here."
+  ]
+}</script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        D = JSON.parse($("data").textContent);
+      const list = (x) => (Array.isArray(x) ? x.filter((r) => r && typeof r === "object") : []);
+      const pubs = list(D.publications),
+        cites = list(D.citations),
+        analyses = list(D.analyses);
+      const ids = new Map(pubs.map((p, i) => [p.id, i])),
+        pub = (id) => pubs[ids.get(id)];
+      const esc = (x) =>
+        String(x ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      const plain = (x) =>
+        Array.isArray(x) ? x.join(", ") : x && typeof x === "object" ? JSON.stringify(x) : String(x ?? "");
+      const show = (x) => esc(plain(x)) || "—";
+      const n = (x) =>
+          x == null || typeof x === "boolean" || typeof x === "object" || String(x).trim() === ""
+            ? NaN
+            : Number(x),
+        finite = (x) => Number.isFinite(n(x));
+      const fmt = (x, d = 2) =>
+        !finite(x)
+          ? "—"
+          : Math.abs(x) > 9999 || (Math.abs(x) > 0 && Math.abs(x) < Math.pow(10, -d))
+            ? n(x).toExponential(2)
+            : n(x).toFixed(d);
+      const pct = (x, d = 1) => (finite(x) ? fmt(x, d) + "%" : "—");
+      const signed = (x, d = 2) => (finite(x) ? (n(x) > 0 ? "+" : "") + fmt(x, d) : "—");
+      const ci = (x) => (x && finite(x.low) && finite(x.high) ? fmt(x.low) + " – " + fmt(x.high) : "—");
+      const option = (i, t) => '<option value="' + esc(i) + '">' + esc(t) + "</option>";
+      const badge = (x, style = "") => '<span class="badge ' + style + '">' + show(x) + "</span>";
+      const pairs = (entries) =>
+        "<dl>" + entries.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + v + "</dd>").join("") + "</dl>";
+      const fold = (title, body) => "<details><summary>" + esc(title) + "</summary>" + body + "</details>";
+      const table = (head, rows) =>
+        '<div class="scroll" role="region" aria-label="' +
+        esc(head[0]) +
+        '" tabindex="0"><table><thead><tr>' +
+        head.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows.map((r) => "<tr>" + r.map((v) => "<td>" + v + "</td>").join("") + "</tr>").join("") +
+        "</tbody></table></div>";
+      const jump = (id, text = id) =>
+        ids.has(id)
+          ? '<button class="link" data-pub="' + ids.get(id) + '">' + show(text) + "</button>"
+          : show(text);
+      const passed = (a) => ["Reproduced", "Reproduced within published rounding"].includes(a.state);
+      const ratio = (a) => ["RR", "OR", "HR"].includes(a.measure);
+      const model = (m) =>
+        ({
+          fixed: "Fixed effect",
+          DL: "DerSimonian–Laird",
+          PM: "Paule–Mandel",
+          REML: "Restricted maximum likelihood",
+          MH: "Mantel–Haenszel",
+        })[m] || m;
+      const metric = (m) =>
+        ({
+          RR: "Risk ratio",
+          OR: "Odds ratio",
+          HR: "Hazard ratio",
+          MD: "Mean difference",
+          RD: "Risk difference",
+          SMD: "Standardized mean difference",
+          IV: "Inverse variance",
+        })[m] || m;
+      const entry = pub(D.seed);
+      const citationPairs = new Set(cites.map((c) => JSON.stringify([c.from, c.to]))).size;
+      $("synthetic").hidden = !D.synthetic;
+      $("intro").innerHTML =
+        '<div class="eyebrow">Research integrity &nbsp; / &nbsp; ' +
+        (analyses.length ? "Meta-analysis replay" : "Citation screening") +
+        "</div><h1>" +
+        show(D.title || entry?.title || "Evidence report") +
+        '</h1><div class="meta"><span><b>' +
+        pubs.length +
+        "</b> publications</span><span><b>" +
+        citationPairs +
+        "</b> citations</span>" +
+        (cites.length > citationPairs ? "<span><b>" + cites.length + "</b> evidence links</span>" : "") +
+        "<span><b>" +
+        analyses.length +
+        "</b> analyses</span>" +
+        (entry ? "<span>Index publication &nbsp; " + jump(entry.id, entry.doi || entry.id) + "</span>" : "") +
+        "</div>" +
+        (Array.isArray(D.warnings) && D.warnings.length
+          ? '<div class="notice">' + D.warnings.map(show).join("<br>") + "</div>"
+          : "");
+
+      const participants = (r) =>
+        show(r.n ?? (finite(r.n1) && finite(r.n0) ? n(r.n1) + n(r.n0) : null));
+      const events = (r) =>
+        finite(r.a) ? [r.a, r.n1].map(show).join("/") + " vs " + [r.c, r.n0].map(show).join("/") : "—";
+      function rowEstimate(r, a) {
+        let value = n(r.plot_effect ?? r.effect),
+          se = n(r.plot_se ?? r.se);
+        if (!finite(value) && [r.a, r.c, r.n1, r.n0].every(finite)) {
+          const x = n(r.a),
+            y = n(r.c),
+            m = n(r.n1),
+            k = n(r.n0);
+          if (!m || !k || Math.min(x, y, m - x, k - y) <= 0) return {};
+          if (a.measure === "RR") {
+            value = (x * k) / (y * m);
+            se = Math.sqrt(1 / x - 1 / m + 1 / y - 1 / k);
+          }
+          if (a.measure === "OR") {
+            value = (x * (k - y)) / y / (m - x);
+            se = Math.sqrt(1 / x + 1 / y + 1 / (m - x) + 1 / (k - y));
+          }
+          if (a.measure === "RD") {
+            value = x / m - y / k;
+            se = Math.sqrt((x * (m - x)) / m ** 3 + (y * (k - y)) / k ** 3);
+          }
+        }
+        if (!finite(value) || !finite(se) || se <= 0) return {};
+        return {
+          estimate: value,
+          low: ratio(a) ? value * Math.exp(-1.96 * se) : value - 1.96 * se,
+          high: ratio(a) ? value * Math.exp(1.96 * se) : value + 1.96 * se,
+        };
+      }
+      function forest(a, rows, base, rev) {
+        const log = ratio(a),
+          scale = (x) => (log ? Math.log(n(x)) : n(x));
+        const valid = (x) => x && [x.low, x.high, x.estimate].every((v) => Number.isFinite(scale(v)));
+        const points = rows.map((r) => rowEstimate(r, a));
+        const all = [...points, base, rev].filter(valid);
+        if (!all.length)
+          return '<div class="pad">No valid intervals to plot. Check the extracted inputs below.</div>';
+        let lo = Math.min(0, ...all.map((x) => scale(x.low))),
+          hi = Math.max(0, ...all.map((x) => scale(x.high)));
+        const margin = (hi - lo) * 0.12 || 0.1;
+        lo -= margin;
+        hi += margin;
+        const pos = (x) => ((x - lo) * 100) / (hi - lo);
+        const ticks = [
+          lo + (hi - lo) * 0.1,
+          lo + (hi - lo) * 0.3,
+          lo + (hi - lo) * 0.5,
+          lo + (hi - lo) * 0.7,
+          lo + (hi - lo) * 0.9,
+        ].filter((x) => Math.abs(pos(x) - pos(0)) > 15);
+        ticks.push(0);
+        function track(x, weight, total = false, axis = false) {
+          const lines = ticks
+            .map(
+              (t) =>
+                '<i style="left:' +
+                pos(t) +
+                '%" class="' +
+                (axis ? "ticktext" : "tick" + (t === 0 ? " null" : "")) +
+                '">' +
+                (axis ? fmt(log ? Math.exp(t) : t) : "") +
+                "</i>",
+            )
+            .join("");
+          let symbol = "";
+          if (valid(x)) {
+            const l = pos(scale(x.low)),
+              u = pos(scale(x.high)),
+              c = pos(scale(x.estimate));
+            const size = finite(weight) ? Math.max(4, Math.sqrt(weight) * 2.5) : 7;
+            symbol =
+              '<i class="' +
+              (total ? "diamond" : "range") +
+              '" style="left:' +
+              l +
+              "%;width:" +
+              Math.max(0.4, u - l) +
+              '%"></i>';
+            if (!total)
+              symbol +=
+                '<em class="mark" style="left:' + c + "%;width:" + size + "px;height:" + size + 'px"></em>';
+          }
+          return '<span aria-hidden="true" class="track">' + lines + symbol + "</span>";
+        }
+        function row(label, x, w, i, css = "") {
+          const total = i == null;
+          const tag = total ? "div" : "button";
+          const mark = !total && rows[i].affected;
+          return (
+            "<" +
+            tag +
+            ' class="plotrow ' +
+            css +
+            '" ' +
+            (total ? "" : 'data-study="' + i + '" aria-pressed="false"') +
+            '><span class="lbl">' +
+            show(label) +
+            (mark ? "<br><small>" + (rev ? "Excluded" : "Flagged") + "</small>" : "") +
+            "</span>" +
+            track(x, w, total) +
+            '<span class="ci">' +
+            (valid(x)
+              ? "<b>" + fmt(x.estimate) + "</b> [" + fmt(x.low) + ", " + fmt(x.high) + "]"
+              : "Unavailable") +
+            '</span><span class="wt">' +
+            (total ? "" : pct(w)) +
+            "</span></" +
+            tag +
+            ">"
+          );
+        }
+        return (
+          '<div class="plotrow axis"><span class="caption">Study</span><span class="caption">' +
+          show(metric(a.measure)) +
+          (log ? " · log scale" : "") +
+          '</span><span class="caption">' +
+          show(a.measure) +
+          ' [95% CI]</span><span class="caption">Weight</span></div>' +
+          points
+            .map((x, i) =>
+              row(
+                rows[i].label || rows[i].study,
+                x,
+                base?.weights?.[i],
+                i,
+                rows[i].affected ? "removed" : "",
+              ),
+            )
+            .join("") +
+          (base ? row(passed(a) ? "Original pool" : "Attempted fit", base, null, null, "total") : "") +
+          (rev ? row("After exclusion", rev, null, null, "total updated") : "") +
+          '<div class="plotrow scale"><span></span>' +
+          track(null, null, false, true) +
+          "<span></span><span></span></div>"
+        );
+      }
+      function render() {
+        const a = analyses[Number($("outcome").value)];
+        if (!a) {
+          $("analysis").hidden = true;
+          $("sensitivity").hidden = true;
+          document.querySelectorAll("nav a").forEach((l) => {
+            if (["#analysis", "#sensitivity"].includes(l.hash)) l.hidden = true;
+          });
+          return;
+        }
+        const rows = list(a.rows),
+          base = a.original,
+          rev = passed(a) && a.revised ? a.revised : null,
+          impact = rev ? a.impact : null;
+        const k = rows.filter((r) => r.affected).length;
+        const title =
+          '<div class="split pad"><div><h3>Forest plot</h3><div class="quiet">' +
+          show(metric(a.measure)) +
+          " · " +
+          show(model(a.method)) +
+          '</div></div><div class="legend"><span><i></i>Study</span><span><i class="omit"></i>' +
+          (rev ? "Excluded" : "Flagged") +
+          "</span></div></div>";
+        function stat(x, caption, css = "") {
+          return (
+            '<div><span class="caption">' +
+            esc(caption) +
+            '</span><span class="num ' +
+            css +
+            '">' +
+            fmt(x?.estimate) +
+            "</span><small>" +
+            ci(x) +
+            "</small></div>"
+          );
+        }
+        const summary =
+          badge(a.state || "Unverified", passed(a) ? "" : "warn") +
+          '<div class="numbers">' +
+          stat(rev ? base : a.published, rev ? "Original" : "Published") +
+          '<span class="arrow">→</span>' +
+          stat(rev || base, rev ? "Revised" : passed(a) ? "Reproduced" : "Attempted fit", rev ? "after" : "") +
+          '</div><p class="quiet">95% confidence intervals</p>';
+        const details = impact
+          ? [
+              ["Change in " + a.measure, signed(impact.change, 3)],
+              ["Relative change", finite(impact.relative_pct) ? signed(impact.relative_pct, 1) + "%" : "—"],
+              ["Weight removed", pct(impact.weight_pct)],
+              ["Participants removed", show(impact.removed_n)],
+              [
+                "Direction reversed",
+                typeof impact.direction_changed === "boolean"
+                  ? impact.direction_changed
+                    ? "Yes"
+                    : "No"
+                  : "—",
+              ],
+              [
+                "95% CI crossing changed",
+                typeof impact.significance_changed === "boolean"
+                  ? impact.significance_changed
+                    ? "Yes"
+                    : "No"
+                  : "—",
+              ],
+            ]
+          : [];
+        $("results").innerHTML =
+          '<div class="grid"><div class="panel">' +
+          title +
+          forest(a, rows, base, rev) +
+          '<div class="plotnote">Select a row for its source. Squares reflect available original weights. Diamonds show pooled estimates. The dashed line marks ' +
+          (ratio(a) ? "1 on a log scale" : "0") +
+          "." +
+          (a.method === "MH" && base?.notes?.some((v) => /sparse/i.test(v))
+            ? " Sparse rows use +0.5 per cell for plotting and heterogeneity only. The pooled estimate uses raw counts." +
+              (ratio(a) ? " Weights reflect denominator contributions. A zero-weight study can still contribute to the numerator." : "")
+            : "") +
+          '</div><div id="exhibit" hidden></div></div>' +
+          '<aside class="panel pad" id="impact"><div class="caption" style="margin-bottom:12px">Reproduction check</div>' +
+          summary +
+          "<hr><h3>" +
+          (rev ? k + " of " + rows.length + " studies excluded" : "Refit withheld") +
+          "</h3>" +
+          (details.length
+            ? '<div class="metrics">' +
+              details.map(([k, v]) => "<span>" + esc(k) + "</span><b>" + v + "</b>").join("") +
+              "</div><hr>"
+            : "") +
+          '<p class="quiet">' +
+          show(a.reason) +
+          '</p><p class="quiet">Source &nbsp; ' +
+          jump(a.publication) +
+          " · " +
+          show(a.locator) +
+          "</p></aside></div>";
+        const publishedWeights = a.published?.weights;
+        const inputTable = table(
+          [
+            "Study", "Source", "Effect", "SE", "Events / totals", "n",
+            ...(publishedWeights ? ["Published weight"] : []),
+            passed(a) ? "Reproduced weight" : "Attempted weight",
+            "Revised weight",
+          ],
+          rows.map((r, i) => {
+            const retained = rows.slice(0, i).filter((t) => !t.affected).length;
+            return [
+              show(r.label || r.study),
+              jump(r.publication) + " · " + show(r.locator),
+              show(r.effect),
+              show(r.se),
+              events(r),
+              participants(r),
+              ...(publishedWeights ? [pct(publishedWeights[i], 2)] : []),
+              pct(base?.weights?.[i], 2),
+              r.affected ? "—" : pct(rev?.weights?.[retained], 2),
+            ];
+          }),
+        );
+        const estimates = table(
+          ["Estimate", "Point", "95% CI", "Studies", "I²", "Q", "τ²", "SE", "p"],
+          [
+            ["Published", a.published],
+            [passed(a) ? "Reproduced" : "Attempted", base],
+            ["Revised", rev],
+          ].map(([name, x]) => [
+            name,
+            show(x?.estimate),
+            show(x?.low) + " – " + show(x?.high),
+            show(x?.k),
+            pct(x?.I2),
+            fmt(x?.Q),
+            fmt(x?.tau2, 4),
+            fmt(x?.se, 4),
+            fmt(x?.p, 4),
+          ]),
+        );
+        $("inputs").innerHTML = fold(
+          "Inspect reported values, heterogeneity and study inputs",
+          "<p>" +
+            show(a.outcome) +
+            " · " +
+            show(a.id) +
+            " · " +
+            show(a.method) +
+            " · Published decimal places " +
+            (a.decimals && typeof a.decimals === "object"
+              ? Object.entries(a.decimals).map(([key, value]) => esc(key) + " " + show(value)).join(", ")
+              : show(a.decimals)) +
+            "</p>" +
+            estimates +
+            "<hr>" +
+            inputTable +
+            '<p class="quiet">Ratios use log standard errors. The plot uses normal 95% study intervals. For count rows the plot uses supplied display effects and standard errors where available. For sparse Mantel–Haenszel rows, a 0.5 correction is used for plotting and heterogeneity only. The model output is preserved below.</p>' +
+            [...(base?.notes || []), ...(rev?.notes || [])].map((v) => "<p>" + show(v) + "</p>").join(""),
+        );
+        $("results").onclick = (e) => {
+          const b = e.target.closest("[data-study]");
+          if (!b) return;
+          const i = Number(b.dataset.study),
+            r = rows[i],
+            ex = $("exhibit");
+          const opened = b.getAttribute("aria-pressed") !== "true";
+          document
+            .querySelectorAll("[data-study]")
+            .forEach((x) => x.setAttribute("aria-pressed", opened && x === b));
+          ex.hidden = !opened;
+          ex.innerHTML =
+            "<h4>" +
+            show(r.label || r.study) +
+            "</h4>" +
+            pairs([
+              ["Study", show(r.study)],
+              ["Publication", jump(r.publication, pub(r.publication)?.title || r.publication)],
+              ["Location", show(r.locator)],
+              ["Participants", participants(r)],
+              ...(finite(r.a) ? [["Events / totals", events(r)]] : []),
+              ["Status", r.affected ? (rev ? "Excluded from refit" : "Flagged for review") : "Unflagged"],
+            ]);
+          if (opened) ex.scrollIntoView({ block: "nearest" });
+        };
+        const influence = rev ? list(a.influence) : [];
+        $("sensitivity").innerHTML =
+          '<div class="head"><div class="eyebrow">Exploratory · one study at a time</div><h2>Sensitivity analysis</h2><p class="quiet">Each scenario omits one study from the original pool. These estimates do not change the verified report.</p></div>' +
+          (influence.length
+            ? '<div class="panel pad"><div class="select hideprint"><label for="omit" class="caption">Omit study</label><select id="omit">' +
+              influence
+                .map((r, i) => option(i, rows.find((t) => t.study === r.study)?.label || r.study))
+                .join("") +
+              '</select></div><div id="scenario" class="hideprint" aria-live="polite"></div>' +
+              fold(
+                "All leave-one-out scenarios",
+                table(
+                  ["Omitted study", "Estimate", "95% CI", "Change"],
+                  influence.map((r) => [
+                    show(r.study),
+                    fmt(r.estimate, 3),
+                    ci(r),
+                    signed(r.estimate - base.estimate, 3),
+                  ]),
+                ),
+              ) +
+              "</div>"
+            : '<p class="quiet">No verified leave-one-out scenarios are available for this analysis.</p>');
+        if (influence.length) {
+          $("omit").onchange = () => {
+            const z = influence[Number($("omit").value)];
+            $("scenario").innerHTML =
+              '<hr><div class="split"><div><div class="caption">' +
+              show(a.measure) +
+              ' after omission</div><span class="num">' +
+              fmt(z.estimate, 3) +
+              "</span></div><div>95% CI &nbsp; <b>" +
+              ci(z) +
+              "</b></div><div>Change from original &nbsp; <b>" +
+              signed(z.estimate - base.estimate, 3) +
+              "</b></div></div>";
+          };
+          $("omit").onchange();
+        }
+      }
+      $("outcome").innerHTML = analyses
+        .map((a, i) => option(i, [a.outcome || a.id, a.measure, a.method].filter(Boolean).join(" · ")))
+        .join("");
+      $("outcome").onchange = render;
+      render();
+      const pindex = new Map(pubs.map((p) => [p.id, []]));
+      cites.forEach((c) => {
+        pindex.get(c.from)?.push(c);
+        pindex.get(c.to)?.push(c);
+      });
+      const included = (c) => c.classification === "Confirmed inclusion";
+      const distinct = (a) => Array.from(new Set(a.filter((x) => x != null && x !== ""))).sort();
+      for (const [id, title, val] of [
+        ["kind", "All types", pubs.map((p) => p.kind)],
+        ["year", "All years", pubs.map((p) => p.year)],
+        ["level", "All classes", cites.map((c) => c.classification)],
+      ]) {
+        $(id).innerHTML =
+          option("", title) +
+          distinct(val)
+            .map((x) => option(x, x))
+            .join("");
+      }
+      let selected = entry || pubs[0],
+        matches = pubs,
+        wires = [];
+      function filter() {
+        const q = $("search").value.toLowerCase().trim();
+        matches = pubs.filter(
+          (p) =>
+            (!q || [p.title, p.id, p.doi, plain(p.authors), p.status].join(" ").toLowerCase().includes(q)) &&
+            (!$("kind").value || p.kind === $("kind").value) &&
+            (!$("year").value || String(p.year) === $("year").value) &&
+            (!$("level").value || pindex.get(p.id).some((c) => c.classification === $("level").value)),
+        );
+        if (!matches.includes(selected)) selected = matches[0];
+        draw();
+      }
+      function paths() {
+        const el = $("network"),
+          svg = el.querySelector("svg");
+        if (!svg) return;
+        const points = (i, side) => {
+          const b = el.querySelector('[data-node="' + i + '"]');
+          return [b.offsetLeft + (side ? b.offsetWidth : 0), b.offsetTop + b.offsetHeight / 2];
+        };
+        svg.setAttribute("width", el.offsetWidth);
+        svg.setAttribute("height", el.offsetHeight);
+        const colors = ["#758198", "#294bb9"];
+        svg.innerHTML =
+          "<defs>" +
+          colors
+            .map(
+              (c, i) =>
+                '<marker id="tip' +
+                i +
+                '" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="' +
+                c +
+                '"/></marker>',
+            )
+            .join("") +
+          "</defs>" +
+          wires
+            .map(([start, end, strong]) => {
+              const [x, y] = points(start, true),
+                [u, v] = points(end, false),
+                mid = (x + u) / 2;
+              return (
+                '<path d="M ' +
+                x +
+                " " +
+                y +
+                " C " +
+                mid +
+                " " +
+                y +
+                " " +
+                mid +
+                " " +
+                v +
+                " " +
+                u +
+                " " +
+                v +
+                '" stroke="' +
+                colors[+strong] +
+                '" stroke-width="' +
+                (strong ? 2 : 1.4) +
+                '" marker-end="url(#tip' +
+                +strong +
+                ')" ' +
+                (strong ? "" : 'stroke-dasharray="5 4"') +
+                ' fill="none"/>'
+              );
+            })
+            .join("");
+      }
+      function draw() {
+        const p = selected;
+        $("available").textContent =
+          matches.length +
+          " of " +
+          pubs.length +
+          " publications · Search, type and year filter this list. The evidence class also filters the graph. Repeated links of the same line style are grouped.";
+        $("matches").innerHTML = matches
+          .map(
+            (t) =>
+              '<button data-pub="' +
+              ids.get(t.id) +
+              '" aria-pressed="' +
+              (p === t) +
+              '"><small>' +
+              show(t.year) +
+              " · " +
+              show(t.kind) +
+              "</small><span>" +
+              show(t.title) +
+              "</span></button>",
+          )
+          .join("");
+        if (!p) {
+          $("network").innerHTML = "<p>No matches</p>";
+          $("focus").innerHTML = "Try a broader search.";
+          return;
+        }
+        const adjacent = pindex
+          .get(p.id)
+          .filter((c) => !$("level").value || c.classification === $("level").value);
+        function neighbors(field) {
+          const groups = new Map();
+          for (const c of adjacent) {
+            const other = c[field];
+            if (other === p.id || !pub(other)) continue;
+            const k = JSON.stringify([other, included(c)]);
+            groups.set(k, c);
+          }
+          return [...groups.values()];
+        }
+        const before = neighbors("from"),
+          after = neighbors("to");
+        wires = [];
+        let nodeIndex = 0;
+        const node = (t) => {
+          const k = nodeIndex++;
+          return (
+            '<button class="node ' +
+            (entry === t ? "seed" : "") +
+            '" data-node="' +
+            k +
+            '" data-pub="' +
+            ids.get(t.id) +
+            '" aria-pressed="' +
+            (p === t) +
+            '" title="' +
+            show(t.title) +
+            '"><small>' +
+            show(t.year) +
+            " · " +
+            show(t.kind) +
+            "</small><b>" +
+            show(String(t.title || t.id).slice(0, 80)) +
+            (String(t.title || t.id).length > 80 ? "…" : "") +
+            "</b></button>"
+          );
+        };
+        const middle = node(p);
+        function col(edges, src) {
+          const piece = edges
+            .slice(0, 6)
+            .map((c) => {
+              wires.push([src ? nodeIndex : 0, src ? 0 : nodeIndex, included(c)]);
+              return node(pub(src ? c.from : c.to));
+            })
+            .join("");
+          return (
+            '<div><div class="caption">' +
+            (src ? "Citing" : "Cited") +
+            " · " +
+            edges.length +
+            "</div>" +
+            piece +
+            (edges.length > 6 ? "<small>First six shown</small>" : "") +
+            "</div>"
+          );
+        }
+        $("network").innerHTML =
+          '<svg aria-hidden="true"></svg>' +
+          col(before, true) +
+          '<div><div class="caption">Selected</div>' +
+          middle +
+          "</div>" +
+          col(after, false);
+        $("focus").innerHTML =
+          '<div class="caption">' +
+          show(p.id) +
+          " · " +
+          show(p.kind) +
+          " · " +
+          show(p.year) +
+          "</div><h3>" +
+          show(p.title) +
+          '</h3><p class="quiet">' +
+          show(p.authors) +
+          "</p>" +
+          pairs([
+            ["Status", show(p.status)],
+            ["Retracted", show(p.retraction_year || p.retraction_date || p.retracted_at)],
+            ["DOI", show(p.doi)],
+            ["Source", show(p.source)],
+            ["Notice", show(p.notice)],
+          ]) +
+          "<h4>Connections (" +
+          adjacent.length +
+          ')</h4><div class="scroll">' +
+          adjacent
+            .map((c) => {
+              const source = c.from === p.id,
+                other = source ? c.to : c.from;
+              return (
+                '<div class="item">' +
+                badge(c.classification || "Unclassified", included(c) ? "" : "neutral") +
+                "<p>" +
+                (source ? "Cites " : "Cited by ") +
+                jump(other, pub(other)?.title || other) +
+                '</p><p class="quiet">' +
+                [c.analysis, c.study].filter(Boolean).map(esc).join(" · ") +
+                "</p><p>" +
+                show(c.reason) +
+                '</p><div class="quiet">Location · ' +
+                show(c.locator) +
+                '</div><div class="quiet">Next check · ' +
+                show(c.next) +
+                "</div></div>"
+              );
+            })
+            .join("") +
+          "</div>" +
+          fold("Inspect publication", "<pre>" + esc(JSON.stringify(p, null, 2)) + "</pre>");
+        paths();
+        const center = $("network").querySelector('[data-node="0"]');
+        if (center) {
+          const box = $("network").parentNode;
+          box.scrollLeft = Math.max(0, center.offsetLeft + center.offsetWidth / 2 - box.clientWidth / 2);
+        }
+      }
+      function clear() {
+        for (const id of ["level", "search", "kind", "year"]) $(id).value = "";
+        matches = pubs;
+      }
+      $("clear").onclick = () => {
+        clear();
+        selected = entry || pubs[0];
+        draw();
+      };
+      $("search").oninput = filter;
+      for (const id of ["level", "kind", "year"]) $(id).onchange = filter;
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-pub]");
+        if (!b) return;
+        selected = pubs[Number(b.dataset.pub)];
+        if (!matches.includes(selected)) clear();
+        draw();
+        const t = $("network").querySelector('[data-node="0"]');
+        if (t) t.focus({ preventScroll: true });
+        const dest = innerWidth > 965 ? $("network") : $("focus");
+        dest.scrollIntoView({ block: "nearest" });
+      });
+      if (window.ResizeObserver) new ResizeObserver(paths).observe($("network"));
+      else window.addEventListener("resize", paths);
+      draw();
+      $("printLinks").innerHTML = table(
+        ["From", "To", "Classification", "Reason", "Locator"],
+        cites.map((c) => [show(c.from), show(c.to), show(c.classification), show(c.reason), show(c.locator)]),
+      );
+      const dates = [];
+      for (const p of pubs) {
+        const at = p.publication_date || p.date || p.year;
+        if (at) dates.push([String(at), p, false]);
+        const d = p.retraction_date || p.retracted_at || p.retraction_year;
+        if (d) dates.push([String(d), p, true]);
+      }
+      dates.sort((a, b) => a[0].localeCompare(b[0]));
+      $("timeline").innerHTML =
+        '<div class="eyebrow">Chronology</div><h2>Publications and notices</h2><p class="quiet">Only supplied dates are shown. A present-day status does not establish when a notice first appeared.</p><div class="timeline">' +
+        dates
+          .map(([when, p, retracted]) => {
+            const notice = retracted || /retraction notice|correction notice/i.test(p.kind || "");
+            return (
+              '<div class="event ' +
+              (notice ? "alert" : "") +
+              '"><span class="caption">' +
+              show(when) +
+              "</span><div>" +
+              jump(p.id, p.title) +
+              '<div class="quiet">' +
+              show(p.id) +
+              " · " +
+              (retracted ? "Retraction" : show(p.kind)) +
+              " · " +
+              show(p.status) +
+              "</div></div></div>"
+            );
+          })
+          .join("") +
+        "</div>";
+      $("audit").innerHTML =
+        '<div class="eyebrow">Verification</div><h2>Methods &amp; sources</h2><p>Interpret each outcome separately. An exclusion estimate requires a reproduced original model and eligible evidence of contribution. A failed check leaves the refit unavailable. The analysis uses a normal 95% interval with the supplied method and effect scale.</p>' +
+        "<p>Uncertainty, heterogeneity and study weights can all change after exclusion. A confidence interval excluding the null does not determine clinical importance or imply a treatment recommendation.</p>" +
+        '<p class="quiet">Snapshot · ' +
+        show(D.snapshot) +
+        "</p>" +
+        (analyses.length
+          ? table(
+              ["Analysis", "Source", "Method", "Baseline", "Revised"],
+              analyses.map((a) => [
+                show(a.outcome || a.id),
+                jump(a.publication) + " · " + show(a.locator),
+                show(a.method) + " · " + show(a.measure),
+                show(a.state),
+                passed(a) && a.revised ? fmt(a.revised.estimate) + " [" + ci(a.revised) + "]" : "Withheld",
+              ]),
+            )
+          : "") +
+        [
+          ["Reviewer notes", D.reviews],
+          ["Source manifest", D.sources],
+          ["Event log", D.events],
+        ]
+          .map(([title, x]) =>
+            x?.length
+              ? fold(title + " (" + x.length + ")", "<pre>" + esc(JSON.stringify(x, null, 2)) + "</pre>")
+              : "",
+          )
+          .join("") +
+        fold("Inspect complete input and output", '<pre id="raw"></pre>');
+      $("raw").textContent = JSON.stringify(D, null, 2);
+      const links = [...document.querySelectorAll("nav a")].filter((x) => !x.hidden);
+      function mark() {
+        let current = links[0];
+        links.forEach((a) => {
+          a.removeAttribute("aria-current");
+          if ($(a.hash.slice(1)).getBoundingClientRect().top <= 90) current = a;
+        });
+        current?.setAttribute("aria-current", "location");
+      }
+      window.addEventListener("scroll", mark, { passive: true });
+      mark();
+      let remembered;
+      window.addEventListener("beforeprint", () => {
+        remembered = Array.from(document.querySelectorAll("details")).filter(
+          (el) => !el.open && !el.contains($("raw")),
+        );
+        remembered.forEach((el) => (el.open = true));
+      });
+      window.addEventListener("afterprint", () => {
+        remembered?.forEach((el) => (el.open = false));
+        remembered = null;
+        paths();
+      });
+      $("print").onclick = () => window.print();
+    </script>
+  </body>
+</html>

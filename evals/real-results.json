@@ -1,0 +1,711 @@
+[
+  {
+    "id": "W2A",
+    "outcome": "Overall survival, year 1",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F2",
+    "vitality": [
+      595,
+      6
+    ],
+    "published": {
+      "estimate": 2.96,
+      "low": 1.84,
+      "high": 4.74
+    },
+    "state": "Failed reproduction",
+    "reason": "Outside declared tolerance: estimate, high, low. Check extraction, weights and model.",
+    "original": {
+      "estimate": 3.032713829,
+      "low": 1.876668953,
+      "high": 4.9008927
+    },
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "W2C",
+    "outcome": "Overall survival, year 3",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F2",
+    "vitality": [
+      595,
+      7
+    ],
+    "published": {
+      "estimate": 2.65,
+      "low": 1.81,
+      "high": 3.86
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 2.645008999,
+      "low": 1.811877273,
+      "high": 3.861228745
+    },
+    "revised": {
+      "estimate": 2.663874266,
+      "low": 1.618859791,
+      "high": 4.383471715
+    },
+    "exclusion_reference": [
+      2.66,
+      1.62,
+      4.38
+    ],
+    "matches": true
+  },
+  {
+    "id": "W2D",
+    "outcome": "Overall survival, year 5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F2",
+    "vitality": [
+      595,
+      5
+    ],
+    "published": {
+      "estimate": 2.78,
+      "low": 0.85,
+      "high": 9.12
+    },
+    "state": "Methodologically ambiguous",
+    "reason": "Resolve dependence, adjustments or interval method before fitting.",
+    "original": null,
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "W2G",
+    "outcome": "Recurrence-free survival, year 5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F2",
+    "vitality": [
+      595,
+      4
+    ],
+    "published": {
+      "estimate": 2.26,
+      "low": 1.43,
+      "high": 3.57
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Fewer than two independent studies remain.",
+    "original": {
+      "estimate": 2.261287383,
+      "low": 1.434176971,
+      "high": 3.565404223
+    },
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "W3A",
+    "outcome": "Tumor progression",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F3",
+    "vitality": null,
+    "published": {
+      "estimate": 0.6,
+      "low": 0.42,
+      "high": 0.88
+    },
+    "state": "Methodologically ambiguous",
+    "reason": "Resolve dependence, adjustments or interval method before fitting.",
+    "original": null,
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "W4C",
+    "outcome": "Size stratum C, survival year 1",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+    "vitality": [
+      595,
+      1
+    ],
+    "published": {
+      "estimate": 3.46,
+      "low": 1.29,
+      "high": 9.28
+    },
+    "state": "Failed reproduction",
+    "reason": "Outside declared tolerance: estimate, high, low. Check extraction, weights and model.",
+    "original": {
+      "estimate": 3.970575974,
+      "low": 1.368328249,
+      "high": 11.521704368
+    },
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "W4D",
+    "outcome": "Size stratum D, survival year 3",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+    "vitality": [
+      595,
+      8
+    ],
+    "published": {
+      "estimate": 3.58,
+      "low": 1.79,
+      "high": 7.15
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 3.579687347,
+      "low": 1.79200896,
+      "high": 7.150724016
+    },
+    "revised": {
+      "estimate": 7.146259925,
+      "low": 2.344659992,
+      "high": 21.780996425
+    },
+    "exclusion_reference": [
+      7.15,
+      2.34,
+      21.78
+    ],
+    "matches": true
+  },
+  {
+    "id": "W4E",
+    "outcome": "Size stratum E, survival year 5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+    "vitality": [
+      595,
+      2
+    ],
+    "published": {
+      "estimate": 5.34,
+      "low": 2.42,
+      "high": 11.75
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Fewer than two independent studies remain.",
+    "original": {
+      "estimate": 5.336879433,
+      "low": 2.42321586,
+      "high": 11.753918644
+    },
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "W4F",
+    "outcome": "Size stratum F, survival year 1",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+    "vitality": [
+      595,
+      9
+    ],
+    "published": {
+      "estimate": 2.91,
+      "low": 1.6,
+      "high": 5.29
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 2.913513574,
+      "low": 1.604120648,
+      "high": 5.291722514
+    },
+    "revised": {
+      "estimate": 2.861349982,
+      "low": 1.195628203,
+      "high": 6.847717125
+    },
+    "exclusion_reference": [
+      2.86,
+      1.2,
+      6.85
+    ],
+    "matches": true
+  },
+  {
+    "id": "W4G",
+    "outcome": "Size stratum G, survival year 3",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+    "vitality": [
+      595,
+      3
+    ],
+    "published": {
+      "estimate": 6.96,
+      "low": 3.01,
+      "high": 16.07
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 6.957636372,
+      "low": 3.011976113,
+      "high": 16.072074303
+    },
+    "revised": {
+      "estimate": 5.521641372,
+      "low": 1.834399166,
+      "high": 16.620441176
+    },
+    "exclusion_reference": [
+      5.52,
+      1.83,
+      16.62
+    ],
+    "matches": true
+  },
+  {
+    "id": "B2B-RCT",
+    "outcome": "Excess weight loss, year 5, RCT",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014764/#Fig2",
+    "vitality": [
+      144,
+      3
+    ],
+    "published": {
+      "estimate": -6.36,
+      "low": -12.51,
+      "high": -0.2
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": -6.35551176,
+      "low": -12.514312617,
+      "high": -0.196710903
+    },
+    "revised": {
+      "estimate": -8.955085447,
+      "low": -13.42116536,
+      "high": -4.489005534
+    },
+    "exclusion_reference": [
+      -8.96,
+      -13.42,
+      -4.49
+    ],
+    "matches": true
+  },
+  {
+    "id": "B2B",
+    "outcome": "Excess weight loss, year 5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014764/#Fig2",
+    "vitality": [
+      144,
+      5
+    ],
+    "published": {
+      "estimate": -2.2,
+      "low": -3.83,
+      "high": -0.57
+    },
+    "state": "Methodologically ambiguous",
+    "reason": "Resolve dependence, adjustments or interval method before fitting.",
+    "original": null,
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "B3B-RCT",
+    "outcome": "Diabetes remission, year 5, RCT",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014764/#Fig3",
+    "vitality": [
+      144,
+      7
+    ],
+    "published": {
+      "estimate": 0.71,
+      "low": 0.44,
+      "high": 1.16
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 0.712885088,
+      "low": 0.439953867,
+      "high": 1.155132814
+    },
+    "revised": {
+      "estimate": 0.712845175,
+      "low": 0.410181772,
+      "high": 1.238836728
+    },
+    "exclusion_reference": [
+      0.71,
+      0.41,
+      1.24
+    ],
+    "matches": true
+  },
+  {
+    "id": "B3B",
+    "outcome": "Diabetes remission, year 5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014764/#Fig3",
+    "vitality": [
+      144,
+      4
+    ],
+    "published": {
+      "estimate": 0.63,
+      "low": 0.41,
+      "high": 0.96
+    },
+    "state": "Failed reproduction",
+    "reason": "Outside declared tolerance: high. Check extraction, weights and model.",
+    "original": {
+      "estimate": 0.63056335,
+      "low": 0.411472867,
+      "high": 0.966309495
+    },
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "B4B-RCT",
+    "outcome": "Hypertension remission, year 5, RCT",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014764/#Fig4",
+    "vitality": [
+      144,
+      2
+    ],
+    "published": {
+      "estimate": 0.56,
+      "low": 0.38,
+      "high": 0.84
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 0.56361441,
+      "low": 0.377666108,
+      "high": 0.841116521
+    },
+    "revised": {
+      "estimate": 0.525067965,
+      "low": 0.317457653,
+      "high": 0.868450847
+    },
+    "exclusion_reference": [
+      0.53,
+      0.32,
+      0.87
+    ],
+    "matches": true
+  },
+  {
+    "id": "B4B",
+    "outcome": "Hypertension remission, year 5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014764/#Fig4",
+    "vitality": [
+      144,
+      6
+    ],
+    "published": {
+      "estimate": 0.51,
+      "low": 0.38,
+      "high": 0.68
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 0.511455506,
+      "low": 0.384011014,
+      "high": 0.681195916
+    },
+    "revised": {
+      "estimate": 0.486390557,
+      "low": 0.353780974,
+      "high": 0.668706887
+    },
+    "exclusion_reference": [
+      0.49,
+      0.35,
+      0.67
+    ],
+    "matches": true
+  },
+  {
+    "id": "B5E",
+    "outcome": "Dyslipidemia remission, year 5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014764/#Fig5",
+    "vitality": [
+      144,
+      1
+    ],
+    "published": {
+      "estimate": 0.3,
+      "low": 0.19,
+      "high": 0.48
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 0.302683051,
+      "low": 0.191560169,
+      "high": 0.478267638
+    },
+    "revised": {
+      "estimate": 0.440984333,
+      "low": 0.243819307,
+      "high": 0.797587296
+    },
+    "exclusion_reference": [
+      0.44,
+      0.24,
+      0.8
+    ],
+    "matches": true
+  },
+  {
+    "id": "D3",
+    "outcome": "Postoperative delirium",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig3",
+    "vitality": [
+      151,
+      2
+    ],
+    "published": {
+      "estimate": 0.55,
+      "low": 0.47,
+      "high": 0.64
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 0.547875239,
+      "low": 0.469320215,
+      "high": 0.639578836
+    },
+    "revised": {
+      "estimate": 0.545983704,
+      "low": 0.467092649,
+      "high": 0.638199307
+    },
+    "exclusion_reference": [
+      0.55,
+      0.47,
+      0.64
+    ],
+    "matches": true
+  },
+  {
+    "id": "D8",
+    "outcome": "Delirium, classified anaesthesia types",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig8",
+    "vitality": [
+      151,
+      1
+    ],
+    "published": {
+      "estimate": 0.55,
+      "low": 0.47,
+      "high": 0.64
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 0.547893301,
+      "low": 0.466148932,
+      "high": 0.64397245
+    },
+    "revised": {
+      "estimate": 0.545832514,
+      "low": 0.463708628,
+      "high": 0.642500732
+    },
+    "exclusion_reference": [
+      0.55,
+      0.46,
+      0.64
+    ],
+    "matches": true
+  },
+  {
+    "id": "D8-general",
+    "outcome": "Delirium, general anaesthesia",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig8",
+    "vitality": [
+      151,
+      9
+    ],
+    "published": {
+      "estimate": 0.56,
+      "low": 0.46,
+      "high": 0.67
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 0.555526781,
+      "low": 0.461103277,
+      "high": 0.66928608
+    },
+    "revised": {
+      "estimate": 0.552888855,
+      "low": 0.457872141,
+      "high": 0.667623248
+    },
+    "exclusion_reference": [
+      0.55,
+      0.46,
+      0.67
+    ],
+    "matches": true
+  },
+  {
+    "id": "D4",
+    "outcome": "Cognitive dysfunction, day 7",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig4",
+    "vitality": [
+      151,
+      8
+    ],
+    "published": {
+      "estimate": 0.6,
+      "low": 0.38,
+      "high": 0.96
+    },
+    "state": "Unsupported methodology",
+    "reason": "Supply a supported measure and prespecified model.",
+    "original": null,
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "D9",
+    "outcome": "Cognitive dysfunction, day 7, fixed",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig9",
+    "vitality": [
+      151,
+      5
+    ],
+    "published": {
+      "estimate": 0.65,
+      "low": 0.5,
+      "high": 0.84
+    },
+    "state": "Methodologically ambiguous",
+    "reason": "Resolve dependence, adjustments or interval method before fitting.",
+    "original": null,
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "D9-general",
+    "outcome": "Cognitive dysfunction, general anaesthesia",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig9",
+    "vitality": [
+      151,
+      3
+    ],
+    "published": {
+      "estimate": 0.5,
+      "low": 0.34,
+      "high": 0.74
+    },
+    "state": "Methodologically ambiguous",
+    "reason": "Resolve dependence, adjustments or interval method before fitting.",
+    "original": null,
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "D5",
+    "outcome": "Hypertension",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig5",
+    "vitality": [
+      151,
+      4
+    ],
+    "published": {
+      "estimate": 1.35,
+      "low": 0.81,
+      "high": 2.24
+    },
+    "state": "Failed reproduction",
+    "reason": "Outside declared tolerance: estimate, high. Check extraction, weights and model.",
+    "original": {
+      "estimate": 1.356723011,
+      "low": 0.811177099,
+      "high": 2.269168263
+    },
+    "revised": null,
+    "exclusion_reference": null,
+    "matches": null
+  },
+  {
+    "id": "D6",
+    "outcome": "Hypotension",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig6",
+    "vitality": [
+      151,
+      7
+    ],
+    "published": {
+      "estimate": 1.42,
+      "low": 1.08,
+      "high": 1.86
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 1.41998224,
+      "low": 1.083805196,
+      "high": 1.860435407
+    },
+    "revised": {
+      "estimate": 1.414657319,
+      "low": 1.072821714,
+      "high": 1.865412775
+    },
+    "exclusion_reference": [
+      1.41,
+      1.07,
+      1.87
+    ],
+    "matches": true
+  },
+  {
+    "id": "D7",
+    "outcome": "Bradycardia",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/#Fig7",
+    "vitality": [
+      151,
+      6
+    ],
+    "published": {
+      "estimate": 1.66,
+      "low": 1.23,
+      "high": 2.26
+    },
+    "state": "Reproduced within published rounding",
+    "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
+    "original": {
+      "estimate": 1.663582948,
+      "low": 1.227181259,
+      "high": 2.25517478
+    },
+    "revised": {
+      "estimate": 1.557982917,
+      "low": 1.082014331,
+      "high": 2.243325897
+    },
+    "exclusion_reference": [
+      1.56,
+      1.08,
+      2.24
+    ],
+    "matches": true
+  }
+]

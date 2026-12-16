@@ -1,0 +1,71 @@
+[
+  {
+    "seed": "MED-18398079",
+    "retrieval": [
+      {
+        "retrieved": "2026-12-16T19:39:25.372779+00:00",
+        "sha256": "a345d02a4d008b7962973e32fd3536a6323e04bee956aa1b879e2ec0741b88e1",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1001%2Fjama.299.14.1669%22&format=json&resultType=core"
+      },
+      {
+        "retrieved": "2026-12-16T19:42:03.427131+00:00",
+        "sha256": "7f6da7ba6d2650eabd5730f2782bdd440da7c90ebd07d5e24e8d039aeedb7056",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/18398079/citations?format=json&pageSize=100&page=1"
+      }
+    ],
+    "citations": 100,
+    "example": [
+      {
+        "classification": "Citation only",
+        "from": "MED-23840128",
+        "locator": "Europe PMC citations of MED-18398079, page 1, item 54",
+        "next": "Inspect inclusion table and outcome rows.",
+        "reason": "Indexed citation. Numerical use remains unverified.",
+        "to": "MED-18398079"
+      }
+    ]
+  },
+  {
+    "seed": "MED-23840128",
+    "retrieval": [
+      {
+        "retrieved": "2026-12-16T19:39:17.702839+00:00",
+        "sha256": "8eeb91cffbd9c246242bc4fc9ddaf9705f0942d2d10a4b9fc0e73934b668bef4",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID%3APMC3699038&format=json&resultType=core"
+      },
+      {
+        "retrieved": "2026-12-16T19:40:40.347863+00:00",
+        "sha256": "a64428456c1420f196ed45343f878c3f44d68420991d7f2691152be858f7396a",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23840128/references?format=json&pageSize=100&page=1"
+      }
+    ],
+    "citations": 30,
+    "example": [
+      {
+        "classification": "Citation only",
+        "from": "MED-23840128",
+        "locator": "Europe PMC references of MED-23840128, page 1, item 3",
+        "next": "Inspect inclusion table and outcome rows.",
+        "reason": "Indexed citation. Numerical use remains unverified.",
+        "to": "MED-18398079"
+      }
+    ]
+  },
+  {
+    "seed": "MED-32450107",
+    "retrieval": [
+      {
+        "retrieved": "2026-12-16T19:33:36.048219+00:00",
+        "sha256": "4da29e92b30f67a690165641df13fcf6fb2f6b8da592988515f78c4bce6c5f8d",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32450107+AND+SRC%3AMED&format=json&resultType=core"
+      },
+      {
+        "retrieved": "2026-12-16T19:33:38.382740+00:00",
+        "sha256": "276295ec78aa3fd7e7393975bb076d7a0d7ea2308f672d352ef17bf18305b964",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/32450107/citations?format=json&pageSize=120&page=1"
+      }
+    ],
+    "citations": 120,
+    "example": []
+  }
+]

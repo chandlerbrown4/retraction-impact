@@ -1,0 +1,280 @@
+{
+  "labels": {
+    "Confirmed inclusion": 5,
+    "Citation only": 4,
+    "Explicitly excluded": 5,
+    "Probable inclusion": 4,
+    "Possible inclusion": 4,
+    "Unresolved": 4,
+    "Contradicted": 4
+  },
+  "doi": {
+    "correct": 6,
+    "total": 30,
+    "errors": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "X",
+      "Y",
+      "Z",
+      "AA",
+      "AD"
+    ],
+    "confirmed": 17,
+    "false_confirmations": [
+      "B",
+      "C",
+      "G",
+      "I",
+      "J",
+      "K",
+      "L",
+      "Q",
+      "R",
+      "T",
+      "V",
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "keyword": {
+    "correct": 12,
+    "total": 30,
+    "errors": [
+      "D",
+      "E",
+      "G",
+      "I",
+      "J",
+      "L",
+      "M",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "X",
+      "Y",
+      "Z",
+      "AA",
+      "AC",
+      "AD"
+    ],
+    "confirmed": 12,
+    "false_confirmations": [
+      "I",
+      "P",
+      "R",
+      "S",
+      "T",
+      "X",
+      "Z",
+      "AD"
+    ]
+  },
+  "annotated_rule": {
+    "correct": 30,
+    "total": 30,
+    "errors": [],
+    "confirmed": 5,
+    "false_confirmations": []
+  },
+  "generic": {
+    "outcomes": [
+      {
+        "correct": 12,
+        "total": 30,
+        "errors": [
+          "B",
+          "D",
+          "E",
+          "G",
+          "I",
+          "J",
+          "K",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "U",
+          "X",
+          "Y",
+          "AA",
+          "AD"
+        ],
+        "confirmed": 8,
+        "false_confirmations": [
+          "I",
+          "K",
+          "Q",
+          "X"
+        ]
+      },
+      {
+        "correct": 12,
+        "total": 30,
+        "errors": [
+          "B",
+          "D",
+          "E",
+          "G",
+          "I",
+          "J",
+          "K",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "U",
+          "X",
+          "Y",
+          "AA",
+          "AD"
+        ],
+        "confirmed": 8,
+        "false_confirmations": [
+          "I",
+          "K",
+          "Q",
+          "X"
+        ]
+      },
+      {
+        "correct": 12,
+        "total": 30,
+        "errors": [
+          "B",
+          "D",
+          "E",
+          "G",
+          "I",
+          "J",
+          "K",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "U",
+          "X",
+          "Y",
+          "AA",
+          "AD"
+        ],
+        "confirmed": 8,
+        "false_confirmations": [
+          "I",
+          "K",
+          "Q",
+          "X"
+        ]
+      }
+    ],
+    "identical": true,
+    "median_seconds": 5.988
+  },
+  "assisted": {
+    "outcomes": [
+      {
+        "correct": 16,
+        "total": 30,
+        "errors": [
+          "B",
+          "D",
+          "E",
+          "G",
+          "I",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "S",
+          "X",
+          "AA",
+          "AD"
+        ],
+        "confirmed": 7,
+        "false_confirmations": [
+          "I",
+          "X"
+        ]
+      },
+      {
+        "correct": 16,
+        "total": 30,
+        "errors": [
+          "B",
+          "D",
+          "E",
+          "G",
+          "I",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "S",
+          "X",
+          "AA",
+          "AD"
+        ],
+        "confirmed": 7,
+        "false_confirmations": [
+          "I",
+          "X"
+        ]
+      },
+      {
+        "correct": 16,
+        "total": 30,
+        "errors": [
+          "B",
+          "D",
+          "E",
+          "G",
+          "I",
+          "K",
+          "M",
+          "O",
+          "P",
+          "R",
+          "S",
+          "X",
+          "AA",
+          "AD"
+        ],
+        "confirmed": 7,
+        "false_confirmations": [
+          "I",
+          "X"
+        ]
+      }
+    ],
+    "identical": true,
+    "median_seconds": 6.2
+  }
+}

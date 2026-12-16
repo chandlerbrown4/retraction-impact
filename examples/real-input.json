@@ -1,0 +1,340 @@
+{
+  "title": "Ni 2013 · Three survival panels citing the retracted Cheng trial",
+  "seed": "Cheng",
+  "synthetic": false,
+  "publications": [
+    {
+      "id": "Ni",
+      "title": "Meta-analysis of radiofrequency ablation in combination with transarterial chemoembolization for hepatocellular carcinoma",
+      "year": 2013,
+      "authors": "Ni JY et al.",
+      "kind": "Meta-analysis",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/",
+      "status": "Unverified",
+      "pmid": "23840128",
+      "pmcid": "PMC3699038",
+      "doi": "10.3748/wjg.v19.i24.3872"
+    },
+    {
+      "id": "Cheng",
+      "title": "Chemoembolization combined with radiofrequency ablation for patients with hepatocellular carcinoma larger than 3 cm: a randomized controlled trial",
+      "authors": "Cheng BQ et al.",
+      "year": 2008,
+      "kind": "Trial",
+      "pmid": "18398079",
+      "status": "Retracted",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/18398079/",
+      "doi": "10.1001/jama.299.14.1669",
+      "notice": "https://pubmed.ncbi.nlm.nih.gov/19380477/",
+      "retraction_year": 2009
+    },
+    {
+      "id": "Morimoto",
+      "title": "Midterm outcomes in patients with intermediate-sized hepatocellular carcinoma: a randomized controlled trial for determining the efficacy of radiofrequency ablation combined with transcatheter arterial chemoembolization",
+      "authors": "Morimoto M et al.",
+      "year": 2010,
+      "kind": "Trial",
+      "pmid": "20672352",
+      "status": "Unverified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20672352/",
+      "doi": "10.1002/cncr.25314"
+    },
+    {
+      "id": "Peng",
+      "title": "Recurrent hepatocellular carcinoma treated with sequential transcatheter arterial chemoembolization and RF ablation versus RF ablation alone: a prospective randomized trial",
+      "authors": "Peng ZW et al.",
+      "year": 2012,
+      "kind": "Trial",
+      "pmid": "22157201",
+      "status": "Unverified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/22157201/",
+      "doi": "10.1148/radiol.11110637"
+    },
+    {
+      "id": "Zhang",
+      "title": "Percutaneous radiofrequency ablation combined with transcatheter arterial chemoembolization for hepatocellular carcinoma",
+      "authors": "Zhang Z et al.",
+      "year": 2002,
+      "kind": "Article",
+      "pmid": "12487855",
+      "status": "Unverified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/12487855/"
+    }
+  ],
+  "citations": [
+    {
+      "from": "Ni",
+      "to": "Zhang",
+      "analysis": "W4C",
+      "study": "Zhang",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Zhang [24]",
+      "reason": "Panel 4C explicitly names Zhang and reference 24, with 15/15 vs 12/15. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B24.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Cheng",
+      "analysis": "W4C",
+      "study": "Cheng",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+      "reason": "Panel 4C explicitly names Cheng and reference 15, with 43/45 vs 42/47. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B15.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Morimoto",
+      "analysis": "W4C",
+      "study": "Morimoto",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+      "reason": "Panel 4C explicitly names Morimoto and reference 20, with 19/19 vs 16/18. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B20.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Peng",
+      "analysis": "W4C",
+      "study": "Peng",
+      "included": true,
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+      "reason": "Panel 4C explicitly names Peng and reference 14, with 25/28 vs 18/24. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B14.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Cheng",
+      "analysis": "W4D",
+      "study": "Cheng",
+      "included": true,
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+      "reason": "Panel 4D explicitly names Cheng and reference 15, with 35/45 vs 29/47. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B15.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Morimoto",
+      "analysis": "W4D",
+      "study": "Morimoto",
+      "included": true,
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+      "reason": "Panel 4D explicitly names Morimoto and reference 20, with 18/19 vs 14/18. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B20.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Peng",
+      "analysis": "W4D",
+      "study": "Peng",
+      "included": true,
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+      "reason": "Panel 4D explicitly names Peng and reference 14, with 19/28 vs 5/24. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B14.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Cheng",
+      "analysis": "W4E",
+      "study": "Cheng",
+      "included": true,
+      "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+      "reason": "Panel 4E explicitly names Cheng and reference 15, with 25/45 vs 7/47. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B15.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    },
+    {
+      "from": "Ni",
+      "to": "Peng",
+      "analysis": "W4E",
+      "study": "Peng",
+      "included": true,
+      "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+      "reason": "Panel 4E explicitly names Peng and reference 14, with 11/28 vs 4/24. Reference list at https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#B14.",
+      "next": "Compare transcription with plot, linked trial and any corrections."
+    }
+  ],
+  "analyses": [
+    {
+      "measure": "OR",
+      "method": "MH",
+      "decimals": 2,
+      "published": {
+        "estimate": 3.46,
+        "low": 1.29,
+        "high": 9.28
+      },
+      "rows": [
+        {
+          "a": 15,
+          "n1": 15,
+          "c": 12,
+          "n0": 15,
+          "study": "Zhang",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Zhang [24]",
+          "affected": false,
+          "publication": "Zhang",
+          "label": "Zhang et al."
+        },
+        {
+          "a": 43,
+          "n1": 45,
+          "c": 42,
+          "n0": 47,
+          "study": "Cheng",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+          "affected": true,
+          "publication": "Cheng",
+          "label": "Cheng et al."
+        },
+        {
+          "a": 19,
+          "n1": 19,
+          "c": 16,
+          "n0": 18,
+          "study": "Morimoto",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+          "affected": false,
+          "publication": "Morimoto",
+          "label": "Morimoto et al."
+        },
+        {
+          "a": 25,
+          "n1": 28,
+          "c": 18,
+          "n0": 24,
+          "study": "Peng",
+          "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+          "affected": false,
+          "publication": "Peng",
+          "label": "Peng et al."
+        }
+      ],
+      "id": "W4C",
+      "publication": "Ni",
+      "locator": "Ni 2013, Figure 4C · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+      "outcome": "Figure 4C · overall survival at 1 year"
+    },
+    {
+      "measure": "OR",
+      "method": "MH",
+      "decimals": {
+        "estimate": 2,
+        "low": 2,
+        "high": 2,
+        "k": 0,
+        "weights": 2,
+        "Q": 2,
+        "I2": 1,
+        "p": 4
+      },
+      "published": {
+        "estimate": 3.58,
+        "low": 1.79,
+        "high": 7.15,
+        "k": 3,
+        "weights": [
+          71.71,
+          8.61,
+          19.69
+        ],
+        "Q": 2.8,
+        "I2": 28.6,
+        "p": 0.0003
+      },
+      "rows": [
+        {
+          "a": 35,
+          "n1": 45,
+          "c": 29,
+          "n0": 47,
+          "study": "Cheng",
+          "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+          "affected": true,
+          "publication": "Cheng",
+          "label": "Cheng et al."
+        },
+        {
+          "a": 18,
+          "n1": 19,
+          "c": 14,
+          "n0": 18,
+          "study": "Morimoto",
+          "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Morimoto [20]",
+          "affected": false,
+          "publication": "Morimoto",
+          "label": "Morimoto et al."
+        },
+        {
+          "a": 19,
+          "n1": 28,
+          "c": 5,
+          "n0": 24,
+          "study": "Peng",
+          "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+          "affected": false,
+          "publication": "Peng",
+          "label": "Peng et al."
+        }
+      ],
+      "id": "W4D",
+      "publication": "Ni",
+      "locator": "Ni 2013, Figure 4D · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+      "outcome": "Figure 4D · overall survival at 3 years"
+    },
+    {
+      "measure": "OR",
+      "method": "MH",
+      "decimals": 2,
+      "published": {
+        "estimate": 5.34,
+        "low": 2.42,
+        "high": 11.75
+      },
+      "rows": [
+        {
+          "a": 25,
+          "n1": 45,
+          "c": 7,
+          "n0": 47,
+          "study": "Cheng",
+          "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Cheng [15]",
+          "affected": true,
+          "publication": "Cheng",
+          "label": "Cheng et al."
+        },
+        {
+          "a": 11,
+          "n1": 28,
+          "c": 4,
+          "n0": 24,
+          "study": "Peng",
+          "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4, Peng [14]",
+          "affected": false,
+          "publication": "Peng",
+          "label": "Peng et al."
+        }
+      ],
+      "id": "W4E",
+      "publication": "Ni",
+      "locator": "Ni 2013, Figure 4E · https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/#F4",
+      "outcome": "Figure 4E · overall survival at 5 years"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699038/",
+      "retrieved": "2026-12-16T19:32:09+00:00",
+      "sha256": "0671939670d9f216814ba7939a42b1369bf1cfd159134ced5517e4febc1d67cf"
+    },
+    {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d0fd/3699038/e27ca3cd8cde/WJG-19-3872-g004.jpg",
+      "retrieved": "2026-12-16T19:32:24+00:00",
+      "sha256": "76805401d9be68a7c6af513054ea7ccd41e32efe9b44a3d7d4e8144741e99016"
+    }
+  ],
+  "warnings": [
+    "Historical numerical replay. Verify independently before interpreting. No clinical recommendation.",
+    "Panels overlap and must stay separate. Left arm is combined therapy. Right arm is ablation alone.",
+    "Use printed panel letters. The caption has inconsistent lettering. Only the Cheng notice was checked here."
+  ]
+}
