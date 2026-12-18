@@ -4,23 +4,25 @@
 
 Trace a publication from its retraction notice to a specific row in a meta-analysis. Reproduce the published estimate and confidence interval, remove the affected observations, and inspect the difference in an offline forest plot.
 
-[Interactive demo](examples/demo.html) · [Published example](examples/ni-2013.html) · [Installation](docs/compatibility.md) · [Numerical checks](benchmarks/pooling.md) · [MIT](LICENSE)
+[**Download the skill**](https://github.com/chandlerbrown4/retraction-impact/releases/latest/download/retraction-impact.zip) · [Interactive demo](https://github.com/chandlerbrown4/retraction-impact/releases/latest/download/demo.html) · [Published example](https://github.com/chandlerbrown4/retraction-impact/releases/latest/download/ni-2013.html) · [Installation](docs/compatibility.md) · [Numerical checks](benchmarks/pooling.md) · [MIT](LICENSE)
 
 ![Fictional 30-day fatigue outcome with seven study estimates and pooled results before and after exclusion](docs/report.png)
 
 ## Try it without a model
 
-From the repository root, with Python 3.10 or later, run
+With Git and Python 3.10 or later, run
 
 ~~~sh
+git clone https://github.com/chandlerbrown4/retraction-impact.git
+cd retraction-impact
 python3 scripts/impact.py demo --out demo-review
 ~~~
 
-Open **demo-review/report.html**. In the fictional first analysis, removing one study moves the risk ratio from 0.77 to 0.94. The 95% interval now includes 1. Select the third outcome to see why the tool refuses a refit. No account, key, network or package installation is required. Use a fresh directory for each run.
+Open the downloaded HTML locally or open **demo-review/report.html**. In the fictional first analysis, removing one study moves the risk ratio from 0.77 to 0.94. The 95% interval now includes 1. Select the third outcome to see why the tool refuses a refit. No account, key, network or package installation is required. Use a fresh directory for each run.
 
 ## Install in an assistant
 
-Run `python3 package_skill.py` or use the prepared **retraction-impact.zip**. Extract it into one of the directories below. The ZIP includes the enclosing folder. Start a fresh session in that project.
+[Download retraction-impact.zip](https://github.com/chandlerbrown4/retraction-impact/releases/latest/download/retraction-impact.zip) and check the [SHA-256 digest](https://github.com/chandlerbrown4/retraction-impact/releases/latest/download/retraction-impact.zip.sha256), or build it with `python3 package_skill.py`. Extract it into one of the directories below. The ZIP includes the enclosing folder. Start a fresh session in that project.
 
 | Host | Extract into | Tested locally |
 | --- | --- | --- |

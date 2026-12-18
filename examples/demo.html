@@ -1678,34 +1678,34 @@
       "event": "screen",
       "evidence_links": 20,
       "publications": 12,
-      "when": "2026-12-16T19:47:59.787352+00:00"
+      "when": "2026-12-18T02:34:41.842864+00:00"
     },
     {
       "analysis": "A",
       "event": "reproduce",
       "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
       "state": "Reproduced within published rounding",
-      "when": "2026-12-16T19:47:59.787431+00:00"
+      "when": "2026-12-18T02:34:41.842942+00:00"
     },
     {
       "analysis": "B",
       "event": "reproduce",
       "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
       "state": "Reproduced within published rounding",
-      "when": "2026-12-16T19:47:59.787433+00:00"
+      "when": "2026-12-18T02:34:41.842945+00:00"
     },
     {
       "analysis": "C",
       "event": "reproduce",
       "reason": "Outside declared tolerance: estimate, high, low. Check extraction, weights and model.",
       "state": "Failed reproduction",
-      "when": "2026-12-16T19:47:59.787434+00:00"
+      "when": "2026-12-18T02:34:41.842946+00:00"
     },
     {
       "event": "demo",
       "model_calls": 0,
-      "seconds_before_export": 0.001627,
-      "when": "2026-12-16T19:47:59.787438+00:00"
+      "seconds_before_export": 0.001891,
+      "when": "2026-12-18T02:34:41.842951+00:00"
     }
   ],
   "publications": [
@@ -1834,7 +1834,7 @@
   ],
   "reviews": [],
   "seed": "p1",
-  "snapshot": "81c56f982d0cd9b267e6a34b49fc85a3b740af851ecd8104c74d48bed10d89b0",
+  "snapshot": "da514075bb1091205d4bf8105368fdfdde5916333e5b7a8e5f9d8a0af43bffe4",
   "sources": [
     {
       "file": "demo.json",
@@ -1844,7 +1844,7 @@
   ],
   "synthetic": true,
   "title": "Iron supplementation and athletic recovery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "warnings": []
 }</script>
     <script>
@@ -2511,6 +2511,11 @@
             ["Retracted", show(p.retraction_year || p.retraction_date || p.retracted_at)],
             ["DOI", show(p.doi)],
             ["Source", show(p.source)],
+            ...(p.indexed ? [
+              ["Indexed status", show(p.indexed.status)],
+              ["Indexed flags", show((p.indexed.flags || []).join(", "))],
+              ["Index source", show(p.indexed.source)]
+            ] : []),
             ["Notice", show(p.notice)],
           ]) +
           "<h4>Connections (" +

@@ -40,3 +40,9 @@ python3 scripts/impact.py run examples/real-input.json --screen work/forward --o
 The joined case requires the same trial DOI, retraction status, notice PMID and a direct citation by each review PMID within the screening window. If the provider is unavailable or coverage changes, keep the offline replay separate. Recheck original plot letters and time points. W4C fails the baseline. W4D reproduces. W4E would leave only one study. These outcomes are historical checks, with no clinical recommendation.
 
 Use [the schema](../schemas/case.schema.json) as a structure guide. The CLI also enforces cross-record and numerical checks. A baseline must match each supplied statistic within half of its last printed unit, inclusive at ties. Differences up to the smaller of 1e-13 and 1% of that unit count as numerical agreement. Never lower precision to obtain a match. The gate checks only the statistics supplied. It cannot determine whether you omitted a row or a reported diagnostic.
+
+## Updating cases
+
+Rebuild 0.1.0 cases using the original evidence and a fresh output folder. Prior approvals stay in the previous case. The loader compares DOI aliases and retains the indexed status alongside the curated status. A conflicting exclusion without a locator still requires reconciliation. Check warnings and the publication inspector before relying on a linked result.
+
+Use observations.csv with a fresh plan containing empty rows arrays. Preview exports with capitalized booleans and plotting columns are accepted. The importer recomputes plot coordinates. recheck accepts only the current case input and explicitly imported observations. Historical source digests remain in sources.json for inspection.

@@ -1,7 +1,7 @@
 """Separate claims about inclusion from model fits and from reviewer notes."""
 
 import json, re, math
-from discover import sha, now
+from discover import sha, now, doi_key
 from gate import evaluate
 
 
@@ -70,6 +70,20 @@ def key(x):
     return x
 
 
+def standing_issue(p, review=False):
+    """An index may add restrictions but cannot clear local evidence or authorize a removal."""
+    allowed = {"Active", "Unflagged", "Unverified", "Published"}
+    if not review and p.get("status") == "Retracted":
+        allowed.add("Retracted")
+    for source in (p, p.get("indexed", {})):
+        if source.get("conflict") or source.get("superseded"):
+            return True
+        statuses = {source.get("status", "Unverified"), *source.get("flags", [])}
+        if statuses - allowed:
+            return True
+    return False
+
+
 def investigate(data):
     validate(data)
     if not isinstance(data["title"], str) or not data["title"].strip():
@@ -83,7 +97,11 @@ def investigate(data):
         if i in pubs or not p["title"].strip():
             raise ValueError("Duplicate publication ID or empty title")
         for field in ("doi", "pmid", "pmcid"):
-            v = str(p.get(field) or "").lower().strip().removeprefix("https://doi.org/")
+            v = (
+                doi_key(p.get(field))
+                if field == "doi"
+                else str(p.get(field) or "").lower().strip()
+            )
             if v:
                 if (field, v) in identifiers:
                     raise ValueError(
@@ -141,16 +159,10 @@ def investigate(data):
         ):
             blocks.append("Check unrecognized analysis settings.")
         review = pubs[a["publication"]]
-        if (
-            review.get("status")
-            in ("Retracted", "Retraction notice", "Disputed", "Expression of concern")
-            or not review.get("source", "").strip()
-        ):
-            blocks.append("Resolve source and standing of the review.")
-        if pubs[a["publication"]].get("conflict") or pubs[a["publication"]].get(
-            "superseded"
-        ):
-            blocks.append("Resolve review version before refitting.")
+        if standing_issue(review, review=True) or not review.get("source", "").strip():
+            blocks.append(
+                "Resolve review status, version and source against the index."
+            )
         seen_rows = set()
         for row in a.get("rows", []):
             r = dict(row)
@@ -185,7 +197,7 @@ def investigate(data):
                 and c.get("reason", "").strip() not in ("", "Inspect the source.")
             ]
             if len(specific) != 1 or any(
-                c["classification"] in ("Contradicted", "Explicitly excluded")
+                c.get("excluded") or c["classification"] == "Contradicted"
                 for c in match
             ):
                 blocks.append("Verify inclusion and source mapping for " + r["study"])
@@ -194,25 +206,10 @@ def investigate(data):
                 "retraction notice",
                 "correction",
                 "erratum",
-            ) or any(
-                f in p.get("flags", []) for f in ("Retraction notice", "Reinstated")
             ):
                 blocks.append("Verify report type for " + p["id"])
-            if (
-                p.get("status")
-                not in ("Retracted", "Unflagged", "Unverified", "Active", "Published")
-                or not p.get("source", "").strip()
-                or (
-                    "Retracted" in p.get("flags", []) and p.get("status") != "Retracted"
-                )
-            ):
-                blocks.append("Check status and source for " + p["id"])
-            if (
-                p.get("conflict")
-                or p.get("superseded")
-                or p.get("status") in ("Retraction notice", "Reinstated", "Disputed")
-            ):
-                blocks.append("Resolve publication status or version for " + p["id"])
+            if standing_issue(p) or not p.get("source", "").strip():
+                blocks.append("Resolve source, status and version for " + p["id"])
             if p.get("status") == "Retracted":
                 if not (
                     r.get("affected") is True
@@ -260,7 +257,7 @@ def investigate(data):
         analyses=results,
         sources=data.get("sources", []),
         warnings=data.get("warnings", []),
-        version="0.1.0",
+        version="0.1.1",
     )
     core["snapshot"] = sha(dump(core).encode())
     core["events"] = [
@@ -295,7 +292,7 @@ def attach_screen(raw, screen):
     trial = index[screen["seed"]]
     if (
         not seed.get("doi")
-        or seed["doi"].casefold() != trial["doi"].casefold()
+        or doi_key(seed["doi"]) != doi_key(trial["doi"])
         or trial["status"] != "Retracted"
         or seed["status"] != "Retracted"
     ):
@@ -316,9 +313,8 @@ def attach_screen(raw, screen):
     for p in planned.values():
         mid = "MED-" + str(p.get("pmid", ""))
         if mid in index:
-            if (
-                index[mid].get("doi")
-                and index[mid]["doi"].casefold() != p.get("doi", "").casefold()
+            if index[mid].get("doi") and doi_key(index[mid]["doi"]) != doi_key(
+                p.get("doi")
             ):
                 raise ValueError("DOI mismatch on shared PMID")
             if mid in mapping and mapping[mid] != p["id"]:
@@ -345,7 +341,32 @@ def attach_screen(raw, screen):
             )
     for p in index.values():
         if p["id"] in mapping:
-            planned[mapping[p["id"]]]["index_source"] = p["source"]
+            target = planned[mapping[p["id"]]]
+            if "indexed" in target:
+                raise ValueError(
+                    "Join a fresh extraction to avoid overwriting a previous screen"
+                )
+            target["indexed"] = {
+                k: p[k]
+                for k in (
+                    "source",
+                    "status",
+                    "flags",
+                    "updates",
+                    "conflict",
+                    "superseded",
+                    "doi",
+                    "pmid",
+                )
+                if k in p
+            }
+            if standing_issue(
+                target,
+                review=any(a["publication"] == target["id"] for a in raw["analyses"]),
+            ):
+                raw.setdefault("warnings", []).append(
+                    f"Review {target['id']} before refitting. Curated status {target.get('status', 'Unverified')}, indexed status {p.get('status', 'Unverified')}, flags {p.get('flags', [])}."
+                )
         else:
             raw["publications"].append(p)
     for e in screen["citations"]:
@@ -363,5 +384,9 @@ def attach_screen(raw, screen):
             "PMID-linked public snapshot. Only explicitly extracted panels were investigated."
         ]
     )
-    raw["sources"].extend(screen["sources"])
+    # Source hashes from the joined screen cannot authenticate local analysis files.
+    for source in screen["sources"]:
+        if source.get("role") in ("input", "observations"):
+            source = dict(source, role="screen_" + source["role"])
+        raw["sources"].append(source)
     raw["sources"].append(dict(role="screen", snapshot=screen["snapshot"]))

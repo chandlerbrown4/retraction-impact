@@ -28,6 +28,8 @@ def load(p):
 
 
 def cell(v):
+    if isinstance(v, bool):
+        return str(v).lower()
     if isinstance(v, (list, dict)):
         v = json.dumps(v, ensure_ascii=False)
     if isinstance(v, str) and v.lstrip().startswith(
@@ -177,7 +179,14 @@ def export(folder, raw, d):
         ],
         "id outcome method state",
     )
-    obs = [dict(r, analysis=a["id"]) for a in aa for r in a["rows"]]
+    obs = [
+        dict(
+            {k: v for k, v in r.items() if k not in ("plot_effect", "plot_se")},
+            analysis=a["id"],
+        )
+        for a in aa
+        for r in a["rows"]
+    ]
     table(
         folder / "observations.csv", obs, "analysis study publication locator affected"
     )

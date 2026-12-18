@@ -1,4 +1,4 @@
-"""Investigate retractions locally. Only discover and lookup query public identifiers."""
+"""Investigate retractions locally. Only discover, screen and lookup query public identifiers."""
 
 import argparse, csv, json, sys, time, io
 from pathlib import Path
@@ -18,7 +18,11 @@ def merge_rows(raw, path):
             raise ValueError("Invalid CSV width")
         r = {k: v.strip() for k, v in r.items() if v.strip()}
         target = index[r.pop("analysis")]
-        if r.get("affected") not in ("true", "false"):
+        # Legacy count exports included derived display columns. Always recompute.
+        for column in ("plot_effect", "plot_se"):
+            r.pop(column, None)
+        r["affected"] = r.get("affected", "").casefold()
+        if r["affected"] not in ("true", "false"):
             raise ValueError("Use true or false")
         r["affected"] = r["affected"] == "true"
         for k in ("a", "n1", "c", "n0", "n"):
@@ -145,9 +149,11 @@ def main():
         path = ROOT / "assets/demo.json" if op == "demo" else a.file
         b = read(path)
         raw = json.loads(b, object_pairs_hook=unique)
-        raw.setdefault("sources", []).append(
-            dict(file=path.name, sha256=sha(b), role="input")
-        )
+        # Only files actually read for this run can pass recheck. Keep older hashes as history.
+        for source in raw.setdefault("sources", []):
+            if source.get("role") in ("input", "observations"):
+                source["role"] = "prior_" + source["role"]
+        raw["sources"].append(dict(file=path.name, sha256=sha(b), role="input"))
         if op == "run" and a.rows:
             merge_rows(raw, a.rows)
     if op == "run" and a.screen:

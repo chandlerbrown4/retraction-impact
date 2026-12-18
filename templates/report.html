@@ -1715,6 +1715,11 @@
             ["Retracted", show(p.retraction_year || p.retraction_date || p.retracted_at)],
             ["DOI", show(p.doi)],
             ["Source", show(p.source)],
+            ...(p.indexed ? [
+              ["Indexed status", show(p.indexed.status)],
+              ["Indexed flags", show((p.indexed.flags || []).join(", "))],
+              ["Index source", show(p.indexed.source)]
+            ] : []),
             ["Notice", show(p.notice)],
           ]) +
           "<h4>Connections (" +

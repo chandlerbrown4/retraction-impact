@@ -66,6 +66,16 @@ class Client:
         return json.loads(raw)
 
 
+def doi_key(value):
+    """Normalize DOI aliases for comparison, retaining original spelling in evidence."""
+    text = re.sub(r"^doi:\s*", "", str(value or "").strip(), flags=re.I)
+    if text.lower().startswith(("http://", "https://")):
+        url = urllib.parse.urlsplit(text)
+        if url.hostname in ("doi.org", "dx.doi.org"):
+            text = url.path.lstrip("/")
+    return urllib.parse.unquote(text).strip().casefold()
+
+
 def query(term):
     t = urllib.parse.unquote(term.strip())
     if t.startswith(("https://", "http://")):
@@ -165,7 +175,7 @@ def resolve(client, term):
         "title"
     ].casefold().strip("."):
         raise ValueError("Nonexact title. Supply a DOI.")
-    if q.startswith("DOI:") and q[5:-1].lower() != r.get("doi", "").lower():
+    if q.startswith("DOI:") and doi_key(q[5:-1]) != doi_key(r.get("doi")):
         raise ValueError("DOI conflict")
     return publication(r)
 

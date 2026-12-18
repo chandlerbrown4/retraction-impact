@@ -1467,34 +1467,34 @@
       "event": "screen",
       "evidence_links": 9,
       "publications": 5,
-      "when": "2026-12-16T19:47:59.866139+00:00"
+      "when": "2026-12-18T02:34:41.929522+00:00"
     },
     {
       "analysis": "W4C",
       "event": "reproduce",
       "reason": "Outside declared tolerance: estimate, high, low. Check extraction, weights and model.",
       "state": "Failed reproduction",
-      "when": "2026-12-16T19:47:59.866292+00:00"
+      "when": "2026-12-18T02:34:41.929625+00:00"
     },
     {
       "analysis": "W4D",
       "event": "reproduce",
       "reason": "Baseline checks passed. Refit uses the same model after specified exclusions.",
       "state": "Reproduced within published rounding",
-      "when": "2026-12-16T19:47:59.866295+00:00"
+      "when": "2026-12-18T02:34:41.929627+00:00"
     },
     {
       "analysis": "W4E",
       "event": "reproduce",
       "reason": "Fewer than two independent studies remain.",
       "state": "Reproduced within published rounding",
-      "when": "2026-12-16T19:47:59.866297+00:00"
+      "when": "2026-12-18T02:34:41.929628+00:00"
     },
     {
       "event": "run",
       "model_calls": 0,
-      "seconds_before_export": 0.001542,
-      "when": "2026-12-16T19:47:59.866301+00:00"
+      "seconds_before_export": 0.001621,
+      "when": "2026-12-18T02:34:41.929633+00:00"
     }
   ],
   "publications": [
@@ -1559,7 +1559,7 @@
   ],
   "reviews": [],
   "seed": "Cheng",
-  "snapshot": "f78f774fead95c202a51175bbd75ee8f6421521d9a2e27712ab69f9e6489dc39",
+  "snapshot": "39b741132991783e6c8e5c4fc0ac2b7853891d9f3c73bdfa2169598e526cce78",
   "sources": [
     {
       "retrieved": "2026-12-16T19:32:09+00:00",
@@ -1579,7 +1579,7 @@
   ],
   "synthetic": false,
   "title": "Ni 2013 · Three survival panels citing the retracted Cheng trial",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "warnings": [
     "Historical numerical replay. Verify independently before interpreting. No clinical recommendation.",
     "Panels overlap and must stay separate. Left arm is combined therapy. Right arm is ablation alone.",
@@ -2250,6 +2250,11 @@
             ["Retracted", show(p.retraction_year || p.retraction_date || p.retracted_at)],
             ["DOI", show(p.doi)],
             ["Source", show(p.source)],
+            ...(p.indexed ? [
+              ["Indexed status", show(p.indexed.status)],
+              ["Indexed flags", show((p.indexed.flags || []).join(", "))],
+              ["Index source", show(p.indexed.source)]
+            ] : []),
             ["Notice", show(p.notice)],
           ]) +
           "<h4>Connections (" +

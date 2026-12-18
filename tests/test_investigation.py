@@ -1,6 +1,6 @@
 """Decision and provenance regression checks. No network or model required."""
 
-import csv, json, subprocess, sys, tempfile, unittest
+import csv, hashlib, json, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from copy import deepcopy
 
@@ -306,3 +306,119 @@ class Investigation(unittest.TestCase):
         doc.write(str(path))
         hit = scan(path)[0]
         self.assertEqual((hit["locator"], hit["identifier"]), ("page 1", "PMID: 12345"))
+
+    def test_indexed_review_status_and_flags_survive_join(self):
+        plan = load(ROOT / "examples/real-input.json")
+        seed = next(p for p in plan["publications"] if p["id"] == plan["seed"])
+        index = dict(
+            seed="MED-18398079",
+            snapshot="digest",
+            warnings=[],
+            sources=[],
+            publications=[
+                dict(
+                    id="MED-18398079",
+                    source="index",
+                    doi=seed["doi"],
+                    status="Retracted",
+                    updates=[dict(source="MED", type="Retraction in", id="19380477")],
+                ),
+                dict(id="MED-23840128", source="index", status="Unverified"),
+            ],
+            citations=[
+                {"from": "MED-23840128", "to": "MED-18398079", "locator": "index"}
+            ],
+        )
+        for status, flags, expected in (
+            ("Retracted", [], False),
+            ("Unverified", ["Expression of concern"], False),
+            ("Unverified", [], True),
+        ):
+            with self.subTest(status=status, flags=flags):
+                d = deepcopy(plan)
+                index["publications"][1].update(status=status, flags=flags)
+                attach_screen(d, index)
+                result = investigate(d)
+                self.assertEqual(bool(result["analyses"][1]["impact"]), expected)
+                review = next(p for p in result["publications"] if p["id"] == "Ni")
+                self.assertEqual(review["indexed"]["status"], status)
+                self.assertEqual(review["indexed"]["flags"], flags)
+
+    def test_doi_aliases_cannot_split_one_trial(self):
+        self.data["publications"][0]["doi"] = "10.1234/ABC"
+        for alias in (
+            "doi:10.1234/abc",
+            "DOI: 10.1234/abc",
+            "http://dx.doi.org/10.1234/abc",
+            "https://doi.org/10.1234%2Fabc?source=x",
+        ):
+            with self.subTest(alias=alias):
+                self.data["publications"][1]["doi"] = alias
+                with self.assertRaisesRegex(ValueError, "duplicate doi"):
+                    investigate(self.data)
+
+    def test_unlocated_exclusion_blocks_only_affected_endpoint(self):
+        self.data["citations"].append(
+            {"from": "p8", "to": "p1", "analysis": "A", "study": "S1", "excluded": True}
+        )
+        d = investigate(self.data)
+        self.assertEqual(d["citations"][-1]["classification"], "Unresolved")
+        self.assertIsNone(d["analyses"][0]["revised"])
+        self.assertTrue(d["analyses"][1]["revised"])
+
+    def test_observation_export_roundtrip(self):
+        for file in ("assets/demo.json", "examples/real-input.json"):
+            with self.subTest(file=file):
+                source = ROOT / file
+                out = self.dir / source.stem
+                expected = self.cli("run", source, "--out", out)["analyses"]
+                d = load(source)
+                for a in d["analyses"]:
+                    a["rows"] = []
+                plan = self.dir / "empty.json"
+                plan.write_text(json.dumps(d))
+                rows = out / "observations.csv"
+                actual = self.cli(
+                    "run", plan, "--rows", rows, "--out", self.dir / (source.stem + "2")
+                )
+                self.assertEqual(expected, actual["analyses"])
+                self.assertNotIn(
+                    "plot_effect", rows.read_text(encoding="utf8").splitlines()[0]
+                )
+                self.cli("recheck", self.dir / (source.stem + "2"), rows)
+
+    def test_recheck_rejects_inherited_digests(self):
+        self.cli("demo", "--out", self.case)
+        d = load(self.case / "reproduction/inputs/case.json")
+        d["title"] = "Revised extraction"
+        d["sources"].append(
+            dict(role="observations", sha256=hashlib.sha256(b"old").hexdigest())
+        )
+        old = self.dir / "old.csv"
+        old.write_bytes(b"old")
+        plan = self.dir / "changed.json"
+        plan.write_text(json.dumps(d))
+        out = self.dir / "changed"
+        self.cli("run", plan, "--out", out)
+        self.cli("recheck", out, plan)
+        self.cli("recheck", out, ROOT / "assets/demo.json", ok=False)
+        self.cli("recheck", out, old, ok=False)
+
+    def test_legacy_count_csv_recomputes_plot_values(self):
+        source = load(ROOT / "examples/real-input.json")
+        csvfile = self.dir / "legacy.csv"
+        fields = "analysis study publication locator affected a n1 c n0 label plot_effect plot_se".split()
+        with csvfile.open("w", encoding="utf8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fields)
+            writer.writeheader()
+            for analysis in source["analyses"]:
+                for r in analysis.pop("rows"):
+                    writer.writerow(
+                        dict(r, analysis=analysis["id"], plot_effect=777, plot_se=777)
+                    )
+        plan = self.dir / "plan.json"
+        plan.write_text(json.dumps(source))
+        actual = self.cli("run", plan, "--rows", csvfile, "--out", self.case)
+        self.assertEqual(actual["analyses"][1]["revised"], 7.1463)
+        result = load(self.case / "investigation.json")
+        self.assertNotEqual(result["analyses"][1]["rows"][0]["plot_effect"], 777)
